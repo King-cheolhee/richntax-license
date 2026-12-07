@@ -87,6 +87,7 @@
 - [가구 내 고용활동](https://biz.richntax.com/guide/%EA%B0%80%EA%B5%AC-%EB%82%B4-%EA%B3%A0%EC%9A%A9%ED%99%9C%EB%8F%99.html): 1개 업종 중 0개 인허가 대상
 
 ## 급여 계산기
+- [퇴직금 계산기 (2026) — 평균임금·통상임금·퇴직소득세](https://biz.richntax.com/calc/severance/): 계산 과정과 근거 법령을 함께 보여 주는 무료 계산기 · 기준일 2026-12-08
 - [최저임금 계산기 (2026·2027) — 월급 환산·충족 확인·예산으로 근로시간](https://biz.richntax.com/calc/minimum-wage/): 계산 과정과 근거 법령을 함께 보여 주는 무료 계산기 · 기준일 2026-12-08
 
 ## 참고
