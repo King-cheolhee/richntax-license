@@ -151,9 +151,9 @@ export function node(tag, className, text) {
   return el;
 }
 
-/** 키·값 한 줄. note = 값이 금액이 아니라 안내 글일 때 — 금액 칸 모양(굵게·오른쪽 정렬) 대신 안내 줄 모양(card-alert · 왼쪽 정렬 · 보통 굵기, D33③). */
-export function kvRow(key, val, { strong = false, badge, note = false } = {}) {
-  const row = node('div', 'kv-row');
+/** 키·값 한 줄. note = 값이 금액이 아니라 안내 글일 때 — 금액 칸 모양(굵게·오른쪽 정렬) 대신 안내 줄 모양(card-alert · 왼쪽 정렬 · 보통 굵기, D33③). muted = 작게·흐리게(kv-row-muted — 규칙은 그 페이지 CSS, D42 최저임금 «판정 기준» 줄). */
+export function kvRow(key, val, { strong = false, badge, note = false, muted = false } = {}) {
+  const row = node('div', muted ? 'kv-row kv-row-muted' : 'kv-row');
   row.append(node('span', strong ? 'kv-key kv-key-strong' : 'kv-key', key));
   const v = node('span', note ? 'card-alert' : strong ? 'kv-val kv-val-strong' : 'kv-val', val);
   if (badge) v.prepend(node('span', 'badge-applied', badge));

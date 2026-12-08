@@ -7,7 +7,7 @@ import { checkAmount, checkWeeklyMinutes } from './limits.mjs';
 import { splitNonTax } from './nontax.mjs';
 
 export const DISCLAIMER = '참고용 계산입니다. 실제 최저임금 위반 여부는 근로계약·임금 지급 실태에 따라 달라질 수 있습니다.';
-export const NOTICE_MESSAGE = '고용노동부 계산 방식(본인 월 기준시간)으로는 충족이지만, 고시의 월 환산액(209시간 기준)보다는 적습니다.';
+export const NOTICE_MESSAGE = '법령 식(본인 월 기준시간)으로는 충족이지만, 월 환산액(209시간 기준)보다는 적습니다.';
 
 const rateOf = (year) => MINWAGE_RATES.find((r) => r.year === year) ?? null;
 const badYear = () => ({ ok: false, field: 'year', reason: `최저임금 연도는 ${MINWAGE_RATES[0].year}~${MINWAGE_RATES[MINWAGE_RATES.length - 1].year}년 중에서 골라 주세요` });

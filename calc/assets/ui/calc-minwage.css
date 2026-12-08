@@ -1,0 +1,11 @@
+/* [층 ui] 최저임금 화면 전용 CSS(D42) — 확인 카드 «판정 기준(법령 식)» 줄을 작게·흐리게(common-ui kvRow 의 muted → .kv-row-muted).
+   공용 색은 calc-base.css 변수만 쓴다(calc-components.css 는 래칫 천장이라 새 파일 · 최저임금 페이지에만 실림 — site/pages.mjs styles). */
+
+.kv-row-muted {
+  font-size: 13px;
+}
+
+.kv-row-muted .kv-key,
+.kv-row-muted .kv-val {
+  color: var(--muted);
+}

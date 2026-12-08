@@ -8,11 +8,11 @@ import { parseWeeklyTime } from '../core/limits.mjs';
 import * as ui from './common-ui.mjs';
 import { centiWonText, segmentLabel, dotDate, monthsText, takeHomeRow, severanceSteps, settledServiceText } from './severance-view.mjs';
 import { REQUIRED_AMOUNT_MESSAGE, requiredAmountIds, blankIds, needsDailyHours } from './severance-form.mjs';
+import { wireScopeLock, scopeCard } from './severance-scope.mjs';   // 첫 질문 «있었습니다»면 아래 입력 잠금 + 범위 밖 카드 · 처음 안내 GUIDE(D42①)
 import { watchDateValue } from './date-watch.mjs';   // 날짜 칸 5개([data-date-field]) — 자동 하이픈·글자 수(D36④ · D39, date-field.mjs 를 함께 불러 이 화면의 이벤트보다 먼저 묶인다) · 확정 글 지켜보기(C1b)
 
 const $ = (id) => document.getElementById(id);
 const AS_OF = $('calc-main')?.dataset.asOf ?? '';
-const GUIDE = '입력하고 «퇴직금 계산하기»를 누르면 퇴직금과 퇴직소득세를 보여 드립니다.';
 const TAX_RANGE = `${dotDate(RANGE.from)}~${dotDate(RANGE.to)}`;   // 페이지 «적용 자료»와 같은 전체 기간(D32③)
 const FIELD_IDS = {
   hireDate: 'sev-hire', startDate: 'sev-hire', lastWorkDate: 'sev-last', weeklyMinutes: 'sev-hours', dailyMinutes: 'sev-daily',
@@ -124,9 +124,7 @@ function render() {
     else ui.setFieldError(fieldOf(r.field), r.reason);
     return ui.errorCard(card, r.reason);
   }
-  if (r.scopeExcluded) {
-    return card.replaceChildren(ui.node('p', 'card-eyebrow', '이 계산기로는 계산하지 않습니다'), ui.alertList(r.messages), ui.cardFoot([SEVERANCE_DISCLAIMER]));
-  }
+  if (r.scopeExcluded) return scopeCard(card, true);   // 잠금 때와 같은 카드(severance-scope.mjs)
   if (!r.computed) {
     const status = ui.node('div', 'status-row');
     status.append(ui.node('span', 'status-pill is-short', '지급 대상 아님'), ui.node('span', 'status-text', '퇴직금 지급 요건을 채우지 못했습니다'));
@@ -194,7 +192,7 @@ function init() {
   setupHelp();
   $('sev-form').addEventListener('submit', (e) => { e.preventDefault(); syncWindow(); render(); });   // 그린 뒤 날짜 글이 바뀌었으면 칸부터 다시 그린다(안전망 · C1b)
   syncWindow();
-  $('sev-result').replaceChildren(ui.node('p', 'card-note', GUIDE));
+  addEventListener('pageshow', wireScopeLock($('sev-form'), $('sev-result')));   // 처음 카드(GUIDE) · 양식 복원으로 «있었습니다»면 처음부터 잠금(D42①) · 복원이 스크립트 뒤에 change 없이 와도 pageshow 에서 다시 맞춤(C3 교차 리뷰 P1)
 }
 
 init();

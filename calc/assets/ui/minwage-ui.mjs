@@ -2,8 +2,8 @@
 // 계산은 core 만 부른다(minWageBasis · notifiedMonthly · checkMinWage · budgetWeeklyHours · annualToMonthly). 결과는 textContent 로만 넣는다.
 // 시계는 화면만 읽는다(v1 §6.1): 연도 기본값 = 기기 연도(자료 범위 안으로) · 기기 연도가 자료 마지막 연도를 넘으면 «새 기준 전» 안내.
 // 입력값은 저장·전송하지 않는다(localStorage·fetch 없음).
-import { MINWAGE_RATES, MONTHLY_HOURS_RULE as HOURS_RULE } from '../data/minwage-rates.mjs';
-import { minWageBasis, notifiedMonthly, checkMinWage, DISCLAIMER } from '../core/minwage.mjs';
+import { MINWAGE_RATES } from '../data/minwage-rates.mjs';
+import { minWageBasis, notifiedMonthly, checkMinWage } from '../core/minwage.mjs';
 import { budgetWeeklyHours } from '../core/minwage-budget.mjs';
 import { annualToMonthly } from '../core/nontax.mjs';
 import { parseWeeklyTime } from '../core/limits.mjs';
@@ -11,11 +11,11 @@ import { frac, fracCmp, fracMul, fracToDecimal } from '../core/money.mjs';
 import * as ui from './common-ui.mjs';
 import { planPeriodSwitch, PERIOD_OVER_NOTE } from './input-rules.mjs';
 import { excludedRows, taxFreeUncheckedText, perMonthLabel, wonDisplay, floorWon } from './minwage-view.mjs';
+import { convertCard, checkRows, hoursOf, holidayText } from './minwage-card.mjs';   // 카드 줄(D42 선택안 A — 주 40시간은 209시간 월 환산액이 주 금액 · 판정은 core 그대로)
 
 const $ = (id) => document.getElementById(id);
 const FIRST_YEAR = MINWAGE_RATES[0].year;
 const LAST_YEAR = MINWAGE_RATES[MINWAGE_RATES.length - 1].year;
-const AS_OF = $('calc-main')?.dataset.asOf ?? '';
 const state = { period: 'month', unit: 30, checked: false };   // checked = «최저임금 확인하기»를 한 번이라도 눌렀나(그 전엔 판정 카드를 그리지 않는다)
 const CHECK_GUIDE = '금액을 넣고 «최저임금 확인하기»를 누르면 충족·미달을 보여 드립니다.';
 const rateOf = (y) => MINWAGE_RATES.find((r) => r.year === y);
@@ -41,17 +41,7 @@ function readMonthly(input) {
 
 const yearOf = (select) => Number(select.value);
 
-// ---------------------------------------------------------------- 공통 카드 조각
-function basisFoot(year) {
-  return ui.cardFoot([
-    `기준: ${year}년 ${rateOf(year).notice} · 기준일 ${ui.koDate(AS_OF)}`,
-    '월 기준시간은 고용노동부 최저임금 모의계산기와 같은 식((주 소정 + 주휴) × 365 ÷ 84, 소수 둘째 자리)입니다.',
-    DISCLAIMER,
-  ]);
-}
-
-const hoursOf = (centi) => `${Math.trunc(centi / 100)}.${String(centi % 100).padStart(2, '0')}시간`;   // 1/100시간 → 소수 둘째 자리(47.80)
-const holidayText = (f) => `${ui.decText(f)}시간`;
+// 세 카드 아래 회색 설명(기준 고시·기준일 · 월 기준시간 설명 · 참고용 문장)은 D42②로 없앴다 — 기준·근거는 «계산 기준» 절, 참고용은 바닥글.
 
 // ---------------------------------------------------------------- (가) 월급 환산
 function renderConvert() {
@@ -63,23 +53,12 @@ function renderConvert() {
   if (minutes === null) return ui.errorCard(card, '주 소정근로시간을 확인해 주세요.');
   const b = minWageBasis(year, minutes);
   if (!b.ok) return ui.errorCard(card, b.reason);
-  const n = notifiedMonthly(year);
+  const c = convertCard(year, b, notifiedMonthly(year).notifiedMonthly);
   card.replaceChildren(
-    ui.node('p', 'card-eyebrow', `${year}년 주 ${ui.minutesText(minutes)} 최소 월급`),
-    ui.node('p', 'result-main num', ui.wonText(b.minPay)),
-    ui.kvList([
-      ui.kvRow('시급(최저임금)', ui.wonText(b.hourlyWage)),
-      ui.kvRow('주휴시간', holidayText(b.weeklyHolidayHours)),
-      ui.kvRow('월 기준시간', hoursOf(b.monthlyHoursCenti)),
-      ui.kvRow('고시 월 환산액(209시간, 참고)', ui.wonText(n.notifiedMonthly)),
-    ]),
-    ui.stepsExpander('mw-a-steps', [
-      `주휴시간 = ${minutes >= HOURS_RULE.holidayMinWeeklyMinutes ? `주 ${ui.minutesText(Math.min(minutes, HOURS_RULE.holidayCapWeeklyMinutes))} ÷ ${HOURS_RULE.holidayDivisor}` : '주 15시간 미만이라 0'} = ${holidayText(b.weeklyHolidayHours)}`,
-      `월 기준시간 = (주 ${ui.minutesText(minutes)} + 주휴 ${holidayText(b.weeklyHolidayHours)}) × 365 ÷ 84 → ${hoursOf(b.monthlyHoursCenti)}`,
-      `최소 월급 = 시급 ${ui.wonText(b.hourlyWage)} × ${hoursOf(b.monthlyHoursCenti)} → 원 단위 올림 ${ui.wonText(b.minPay)}`,
-      '고시 월 환산액은 주 40시간(유급 주휴 포함 월 209시간) 기준 금액이라 참고로만 보여 드립니다.',
-    ]),
-    basisFoot(year),
+    ui.node('p', 'card-eyebrow', c.eyebrow),
+    ui.node('p', 'result-main num', c.main),
+    ui.kvList(c.rows.map((row) => ui.kvRow(...row))),
+    ui.stepsExpander('mw-a-steps', c.steps),
   );
 }
 
@@ -130,31 +109,25 @@ function renderCheck() {
     ui.node('span', r.met ? 'status-pill' : 'status-pill is-short', r.met ? '충족' : '미달'),
     ui.node('span', 'status-text', r.met ? '최저임금 이상입니다' : '최저임금보다 적습니다'),
   );
-  const rows = [
-    ui.kvRow('최저임금 산입액', ui.wonText(won.included), { strong: true }),
-    ui.kvRow(`${y}년 월 최저임금(본인 월 기준시간)`, ui.wonText(won.minWage)),
-    ui.kvRow('차액', ui.fracWonText(frac(won.diff), true)),
-    ui.kvRow('월 기준시간', hoursOf(r.monthlyHoursCenti)),
-  ];
+  const middle = [];   // 미산입·비과세 줄(카드 가운데 — 순서는 minwage-card.checkRows)
   const pcts = { bonus: pct(rateOf(y).bonusExcl), welfare: pct(rateOf(y).welfareExcl) };
-  for (const [label, f] of excludedRows(r, Number(input.monthlyBonus), pcts)) rows.push(ui.kvRow(label, ui.wonText(floorWon(f))));
+  for (const [label, f] of excludedRows(r, Number(input.monthlyBonus), pcts)) middle.push([label, ui.wonText(floorWon(f))]);
   if (r.nonTax.total > 0) {
-    rows.push(ui.kvRow('비과세 수당 중 최저임금 산입', ui.wonText(r.nonTax.mwIncluded)));
-    rows.push(r.nonTax.taxFree === null ? ui.kvRow(taxFreeUncheckedText(y), '') : ui.kvRow('비과세 수당 중 세금 비과세', ui.wonText(r.nonTax.taxFree)));
+    middle.push(['비과세 수당 중 최저임금 산입', ui.wonText(r.nonTax.mwIncluded)]);
+    middle.push(r.nonTax.taxFree === null ? [taxFreeUncheckedText(y), ''] : ['비과세 수당 중 세금 비과세', ui.wonText(r.nonTax.taxFree)]);
   }
-  rows.push(ui.kvRow('고시 월 환산액(209시간, 참고)', ui.wonText(r.notifiedMonthly)));
+  const rows = checkRows(r, won, middle).map((row) => ui.kvRow(...row));
   const messages = [...r.messages, ...r.nonTax.warnings.map((w) => w.message)];
   const parts = [status, ui.kvList(rows)];
   if (messages.length) parts.push(ui.alertList(messages));
   parts.push(ui.stepsExpander('mw-b-steps', [
     `월 기준시간 = (주 ${ui.minutesText(input.weeklyMinutes)} + 주휴 ${holidayText(r.weeklyHolidayHours)}) × 365 ÷ 84 → ${hoursOf(r.monthlyHoursCenti)}`,
-    `월 최저임금 = 시급 ${ui.wonText(r.hourlyWage)} × ${hoursOf(r.monthlyHoursCenti)} = ${ui.fracWonText(r.monthlyMinWage)} → 원 단위 올림 ${ui.wonText(won.minWage)}`,
+    `판정 기준(월 최저임금) = 시급 ${ui.wonText(r.hourlyWage)} × ${hoursOf(r.monthlyHoursCenti)} = ${ui.fracWonText(r.monthlyMinWage)} → 원 단위 올림 ${ui.wonText(won.minWage)}`,
     `정기상여 산입 = 상여 − 미산입 기준액(월 최저임금 × ${pcts.bonus}) → ${ui.fracWonText(r.bonusIncluded)}`,
     `현금 복리후생 산입 = (그 밖의 복리후생비 + 비과세 중 산입분 ${ui.wonText(r.nonTax.mwIncluded)}) − 미산입 기준액(월 최저임금 × ${pcts.welfare}) → ${ui.fracWonText(r.welfareIncluded)}`,
     `산입액 = 기본급 + 정기 수당 + 상여 산입 + 복리후생 산입 = ${ui.fracWonText(r.includedAmount)} → 원 단위 버림 ${ui.wonText(won.included)}`,
     `판정은 원 미만까지 정확한 값으로 비교합니다: 산입액 ${ui.fracWonText(r.includedAmount)} ${fracCmp(r.includedAmount, r.monthlyMinWage) >= 0 ? '≥' : '<'} 월 최저임금 ${ui.fracWonText(r.monthlyMinWage)} → ${r.met ? '충족' : '미달'}`,
   ]));
-  parts.push(basisFoot(y));
   card.replaceChildren(...parts);
 }
 
@@ -227,7 +200,6 @@ function renderBudget() {
   ];
   if (messages.length) parts.push(ui.alertList(messages));
   if (r.belowHolidayThreshold) parts.push(thresholdChart(r.weeklyMinutes, r.minPay, r.thresholdPay));
-  parts.push(basisFoot(year));
   card.replaceChildren(...parts);
 }
 
