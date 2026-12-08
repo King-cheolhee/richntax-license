@@ -38,10 +38,9 @@ const fieldOf = (key) => (key === 'wages3m' ? windowInputs()[0] : $(FIELD_IDS[ke
 const visibleInputErrors = (form) => [...form.querySelectorAll('[data-input-error]')].some((el) => !el.closest('[hidden]'));
 
 // ---------------------------------------------------------------- 3개월 구간 칸(마지막 근무일로)
-function renderWindow() {
+function renderWindow(last) {   // last = 마지막 근무일 칸 글을 normalizeDateText 로 맞춘 값 — date-watch 가 비교에 쓴 같은 값(C2: 2025/11/30 을 친 채로도 그린다)
   const box = $('sev-window');
   windowInputs().forEach((i) => kept.set(i.dataset.key, i.value));
-  const last = $('sev-last').value;
   const p = last ? severancePeriod({ hireDate: last, lastWorkDate: last, weeklyMinutes: 2400 }) : null;   // 창은 마지막 근무일만으로 정해진다
   if (!p?.ok) { box.replaceChildren(); updateTotal(); return; }
   box.replaceChildren(...p.windowSegments.map((seg, i) => {

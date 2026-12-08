@@ -1,7 +1,7 @@
 // [층 ui] 날짜 칸(D36④ · D2c 접근 변경 · D39) — 글자 칸(YYYY-MM-DD · inputmode numeric). 칸은 «모양만» 맞추고 오류 안내는 띄우지도 지우지도 않는다.
 // 자동 하이픈은 «글자 하나를 직접 친 경우»(inputType 'insertText' · 한 글자)이고 커서가 끝일 때만: 연 4자리 · 월 2자리 다음 숫자 앞(20241231 → 2024-12-31).
 // 붙여넣기·끌어 놓기·조합 입력·지우기·중간 고치기는 브라우저가 한 그대로 둔다(커서를 건드리지 않음).
-// 글자 수(D39): 칸 글은 10글자 · 숫자 8개를 넘지 않는다. 넘는 고치기는 받지 않고 고치기 바로 전의 글·커서로 되돌린다(12312312312 를 이어 치면 1231-23-12 에서 멈춤).
+// 글자 수(D39): 칸 글은 10글자 · 숫자 8개(전각 포함 유니코드 십진 숫자 — C2)를 넘지 않는다. 넘는 고치기는 받지 않고 고치기 바로 전의 글·커서로 되돌린다(12312312312 를 이어 치면 1231-23-12 에서 멈춤).
 //   넘는 글이 받는 꼴(앞 공백 붙여넣기 « 2024.12.31» 등)이면 YYYY-MM-DD 로 바꿔 받는다. 잘라 받지 않는다(잘리면 다른 날짜가 됨 — D2c 에서 maxlength 를 없앤 까닭).
 // 칸을 떠날 때(change·blur): 받는 꼴(normalizeDateText)이면 YYYY-MM-DD 로 바꾸고 input·change 를 다시 보낸다(값이 같으면 보내지 않음 — 재진입 방지). 그 밖은 그대로 둔다.
 // 받는 꼴: 앞뒤 공백 제거 뒤 YYYY-MM-DD · YYYY.MM.DD · YYYY/MM/DD(월·일 한 자리 가능, 구분자 하나로) · 정확히 8자리 숫자. 그 밖(2024-012-31 · 2024-123 등)은 고치지 않는다.
@@ -31,7 +31,7 @@ export function normalizeDateText(value) {
 /** D39 글자 수: 10글자 이하이고 숫자 8개 이하면 그대로 · 넘는데 받는 꼴이면 'YYYY-MM-DD' · 그 밖은 null(그 고치기를 받지 않음 — 잘라 받지 않는다). */
 export function limitDateText(value) {
   const s = String(value ?? '');
-  if (s.length <= 10 && (s.match(/\d/g) ?? []).length <= 8) return s;
+  if (s.length <= 10 && (s.match(/\p{Nd}/gu) ?? []).length <= 8) return s;   // 전각 ２０２５ 등 유니코드 십진 숫자도 센다(C2 · 형식 검사는 계산할 때 core checkDate 그대로)
   const n = normalizeDateText(s);
   return n !== s ? n : null;
 }
