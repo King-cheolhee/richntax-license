@@ -26,7 +26,7 @@
 <body>
 <div class="wrap">
 <header class="site-header">
-<p class="brand-eyebrow"><a href="https://www.richntax.com" target="_top" rel="noopener">세무법인 리치앤택스 · 세무정보</a></p>
+<p class="brand-eyebrow"><span>세무법인 리치앤택스 · 세무정보</span></p>
 <h1>급여 계산기: 퇴직금 · 최저임금 · 세후 월급</h1>
 <p class="hero-sub">기준일 2026년 12월 8일 · 적용 자료: 최저임금 고시(2019~2027년) · 최저임금법 산입범위 부칙 · 고용노동부 최저임금 모의계산기 산식</p>
 </header>
@@ -224,9 +224,7 @@
   <div class="result-card" id="mw-c-result" aria-live="polite"></div>
 </div>
 
-<p class="assumption">가정: 월 기준시간 = (주 소정근로시간 + 주휴시간) × 365 ÷ 84를 소수 둘째 자리로(고용노동부 최저임금 모의계산기 식) · 주휴시간 = 주 15시간 이상이면 주 소정근로시간(40시간 한도) ÷ 5 · «연 기준» 금액은 ÷ 12(원 미만 버림)</p>
 <div class="notice-band" id="mw-stale" hidden><span>이 기기의 날짜가 계산기 자료(최저임금 고시)의 마지막 연도를 넘었습니다. 새 기준이 반영되기 전일 수 있습니다.</span></div>
-<div class="notice-band"><span>참고용 계산입니다. 실제 최저임금 위반 여부와 금액은 근로계약·임금 지급 실태에 따라 달라질 수 있습니다. 입력한 값은 저장하거나 전송하지 않습니다.</span></div>
 
 <div class="table-section">
   <h3>연도별 최저임금</h3>
@@ -258,7 +256,7 @@
 </section>
 
 <section id="basis" class="static-section" aria-labelledby="h2-basis">
-<h2 id="h2-basis">계산 기준</h2>
+<details class="fold"><summary><h2 id="h2-basis">계산 기준</h2><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
 <p class="answer basis-lead">기준일: 2026년 12월 8일. 아래 법령과 고시를 기준으로 계산합니다.</p>
 <dl class="basis-list">
 <div class="basis-row"><dt class="basis-term">월 기준시간(충족 판정)</dt><dd class="basis-desc">(주 소정근로시간 + 주휴시간) × 365 ÷ 84, 소수 둘째 자리(주 40시간 = 208.57시간). 고용노동부 최저임금 모의계산기 산식과 같습니다.</dd><dd class="basis-law">근거: 최저임금법 시행령 제5조 제1항 제3호</dd></div>
@@ -268,19 +266,21 @@
 <div class="basis-row"><dt class="basis-term">예산으로 근로시간</dt><dd class="basis-desc">위 월 기준시간·최소 지급액 규칙으로 «최소 지급액 ≤ 예산»인 가장 긴 주 소정근로시간(30분·1분 단위, 주 40시간 한도)을 찾습니다.</dd></div>
 <div class="basis-row"><dt class="basis-term">비과세 수당</dt><dd class="basis-desc">최저임금 산입 여부는 세금과 별개입니다. 이 계산기 기본값: 식대·보육수당은 현금 정액이면 산입, 자가운전보조금·현물 식사는 미산입. 세금에서 보육수당 비과세 한도는 자녀 1명당입니다.</dd><dd class="basis-law">근거: 소득세법 제12조 제3호 러목·자목·머목2), 시행령 제12조 제3호</dd></div>
 </dl>
+</details>
 </section>
 <section id="faq" class="static-section" aria-labelledby="h2-faq">
-<h2 id="h2-faq">자주 묻는 질문</h2>
+<details class="fold"><summary><h2 id="h2-faq">자주 묻는 질문</h2><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
 <div class="faq-list">
 <details open><summary><span>2026년 최저임금은 얼마인가요?</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><p class="faq-answer">2026년 최저임금은 시간당 10,320원입니다. 고시의 월 환산액(주 40시간·유급 주휴 포함 월 209시간 기준)은 2,156,880원이고, 2027년 최저임금은 시간당 10,700원(월 환산액 2,236,300원)입니다.</p></details>
 <details><summary><span>왜 209시간이 아니라 208.57시간으로 판정하나요?</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><p class="faq-answer">최저임금법 시행령 제5조 제1항 제3호는 월급을 «주 소정근로시간(유급 주휴 포함) × 1년 평균 주의 수 ÷ 12»로 나눠 시간급으로 바꾸게 합니다. 주 40시간 근로자는 (40 + 주휴 8) × 365 ÷ 84 = 208.57시간이고, 고용노동부 최저임금 모의계산기도 이 값(소수 둘째 자리)을 씁니다. 이 계산기는 고용노동부 계산기와 같은 식을 써서, 2026년 주 40시간이면 월 2,152,443원 이상을 충족으로 봅니다. 고시의 월 환산액 2,156,880원(209시간 기준)은 참고 금액으로 함께 보여 드립니다.</p></details>
 <details><summary><span>상여금·식대도 최저임금에 들어가나요?</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><p class="faq-answer">2024년부터 매월 지급하는 정기상여금과 현금으로 매월 주는 복리후생비(식대·교통비 등)는 전액 최저임금에 들어갑니다. 2019~2023년에는 월 환산액의 일정 비율을 넘는 부분만 들어갔습니다(2019년 상여 25%·복리후생 7%에서 해마다 줄어 2023년 5%·1%). 식사를 현물·식권으로 주거나 실제 비용을 정산해 주는 금액, 자가운전보조금, 연장·야간·휴일근로 가산수당은 넣지 않습니다(최저임금법 제6조 제4항·부칙).</p></details>
 <details><summary><span>월 50만 원이면 주 몇 시간까지 쓸 수 있나요?</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><p class="faq-answer">2026년 최저임금 기준으로 30분 단위로 계산하면 주 11시간(주휴 0시간)까지 가능하고 최소 지급액은 월 493,296원입니다. 주 15시간부터는 주휴시간이 생겨 필요한 월 금액이 807,128원으로 늘어납니다.</p></details>
 </div>
+</details>
 </section>
 </main>
 <footer class="wrap site-footer">
-© 세무법인 리치앤택스 · 이 계산기는 참고용입니다 · <a href="https://www.richntax.com" target="_top" rel="noopener">www.richntax.com</a>
+© 세무법인 리치앤택스 · 이 계산기는 참고용입니다
 </footer>
 </body>
 </html>

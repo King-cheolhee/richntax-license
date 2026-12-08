@@ -19,7 +19,7 @@ export function dayNumber(y, m, d) {
   return add(mul(era, 146097), doe - 719468);
 }
 
-/** 'YYYY-MM-DD' → { ok:true, y, m, d, day } | { ok:false, reason }. 범위(1990~2100)는 limits.checkDate 가 본다. */
+/** 'YYYY-MM-DD' → { ok:true, y, m, d, day } | { ok:false, reason }. 범위(1900~2099, D39)는 limits.checkDate 가 본다. */
 export function parseIsoDate(s) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(typeof s === 'string' ? s : '');
   if (!m) return { ok: false, reason: '날짜는 YYYY-MM-DD 꼴로 넣어 주세요' };

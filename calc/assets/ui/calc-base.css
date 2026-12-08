@@ -76,16 +76,11 @@ body {
   font-weight: 700;
 }
 
-.brand-eyebrow a {
+.brand-eyebrow span {   /* 홈페이지 링크를 없애고 글자만(D39⑤) — 모양·높이는 링크 때와 같게 */
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   color: var(--blue-text);
-  text-decoration: none;
-}
-
-.brand-eyebrow a:hover {
-  text-decoration: underline;
 }
 
 h1 {
@@ -164,11 +159,15 @@ main {
   display: block;
 }
 
-.static-section {
-  margin-top: 72px;
-  padding-top: 40px;
+.static-section {   /* 접는 절 둘(site/fold.mjs)이 한 묶음 목록처럼: 위 여백·위 경계선은 첫 절만(모바일 40px · 데스크톱 56px) · 각 절 아래 줄은 details 경계선(C1b) */
+  margin-top: 40px;
   border-top: 1px solid var(--border);
   scroll-margin-top: 64px;
+}
+
+.static-section + .static-section {
+  margin-top: 0;
+  border-top: 0;
 }
 
 h2 {
@@ -208,9 +207,8 @@ h3 {
   main {
     padding-top: 56px;
   }
-  .static-section {
-    margin-top: 96px;
-    padding-top: 56px;
+  .static-section {   /* 두 번째 절은 위 규칙(+ 선택자 · 더 구체적)이 0 으로 둔다 */
+    margin-top: 56px;
   }
 }
 
@@ -223,14 +221,7 @@ h3 {
   }
 }
 
-/* 안내 띠 */
-.assumption {
-  margin: 16px 0 12px;
-  font-size: 13px;
-  line-height: 1.6;
-  color: var(--muted);
-}
-
+/* 안내 띠(자바스크립트 꺼짐 · 자료 갱신 경고) */
 .notice-band {
   display: flex;
   align-items: flex-start;
@@ -385,8 +376,17 @@ summary svg {
   transition: transform var(--transition);
 }
 
-details[open] summary svg {
+details[open] > summary svg {   /* 바로 아래 제목 줄만(접는 절 안의 FAQ 문항 꺾쇠는 그 문항이 열릴 때만) */
   transform: rotate(180deg);
+}
+
+/* 접는 절(D39③ · site/fold.mjs) — 제목 줄 = summary(52px) 안의 h2 · 펼침 표시 = FAQ 문항과 같은 꺾쇠 */
+.fold[open] {   /* 아래 줄은 details 경계선(절 사이 한 줄 · C1b) — 펼친 본문 끝 줄(계산 기준 마지막 줄·FAQ 마지막 문항 줄)과 그 줄 사이 */
+  padding-bottom: 32px;
+}
+
+.fold > summary h2 {
+  margin: 0;
 }
 
 .faq-answer {
@@ -397,8 +397,8 @@ details[open] summary svg {
 }
 
 /* 바닥글 */
-.site-footer {
-  margin-top: 72px;
+.site-footer {   /* 마지막 접는 절 아래 경계선 → 바닥글: 모바일 40px · 데스크톱 56px(C1b) */
+  margin-top: 40px;
   padding: 20px 16px 40px;
   border-top: 1px solid var(--border);
   text-align: center;
@@ -406,16 +406,9 @@ details[open] summary svg {
   color: var(--muted);
 }
 
-.site-footer a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--muted);
-}
-
 @media (min-width: 768px) {
   .site-footer {
-    margin-top: 96px;
+    margin-top: 56px;
   }
 }
 

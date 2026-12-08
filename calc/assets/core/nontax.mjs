@@ -6,7 +6,7 @@ import { safe, mul, floorDiv } from './money.mjs';
 import { checkAmount, checkInt } from './limits.mjs';
 
 export const CHILDREN_MAX = 10;
-const YEAR_MIN = 1990;   // 연도 칸 범위(limits.mjs 날짜 범위와 같은 해) — 문자열 'YYYY-01-01' 비교가 맞게 네 자리만
+const YEAR_MIN = 1990;   // 연도 칸 범위 1990~2100(limits.mjs 날짜 범위 1900~2099 와 다름 — D39 는 날짜 범위만 바꿈) — 문자열 'YYYY-01-01' 비교가 맞게 네 자리만
 const YEAR_MAX = 2100;
 const CAR_CHECKS = ['ownOrLeasedInOwnName', 'drivesSelf', 'businessUse', 'companyStandardInsteadOfActualCost'];
 const MEAL_IN_KIND_WARNING = Object.freeze({

@@ -1,4 +1,4 @@
-/* [층 ui] 퇴직금 화면 전용 CSS — 첫 질문(예/아니요) · 3개월 구간 칸 · 펼치는 칸 · 결과 카드 세금 묶음(날짜 칸은 D36④부터 calc-date-field.css).
+/* [층 ui] 퇴직금 화면 전용 CSS — 첫 질문(예/아니요) · 3개월 구간 칸 · 펼치는 칸 · 결과 카드 세금 묶음(날짜 칸은 다른 글자 칸과 같은 모양 — D39).
    공용 색·간격은 calc-base.css 의 변수만 쓴다(calc-components.css 는 600줄 천장이라 새 파일 — S1b 보고 열린 물음 6). */
 
 /* 첫 질문 — 제외기간 */
@@ -9,7 +9,7 @@
   min-width: 0;
 }
 
-.radio-set legend {
+.scope-q {   /* 첫 질문 글(D39④ — 옆에 «설명 보기» 단추 · 칸 묶음 이름은 aria-labelledby) */
   padding: 0;
   font-size: 15px;
   font-weight: 700;

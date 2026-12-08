@@ -8,7 +8,7 @@ import { parseWeeklyTime } from '../core/limits.mjs';
 import * as ui from './common-ui.mjs';
 import { centiWonText, segmentLabel, dotDate, monthsText, takeHomeRow, severanceSteps, settledServiceText } from './severance-view.mjs';
 import { REQUIRED_AMOUNT_MESSAGE, requiredAmountIds, blankIds, needsDailyHours } from './severance-form.mjs';
-import './date-field.mjs';   // 날짜 칸 5개([data-date-field]) — 자동 하이픈·달력 단추(D36④). 이 화면의 이벤트보다 먼저 묶인다
+import { watchDateValue } from './date-watch.mjs';   // 날짜 칸 5개([data-date-field]) — 자동 하이픈·글자 수(D36④ · D39, date-field.mjs 를 함께 불러 이 화면의 이벤트보다 먼저 묶인다) · 확정 글 지켜보기(C1b)
 
 const $ = (id) => document.getElementById(id);
 const AS_OF = $('calc-main')?.dataset.asOf ?? '';
@@ -189,12 +189,12 @@ function setupHelp() {
 function init() {
   if (!$('severance')) return;
   document.querySelectorAll('[data-amount]').forEach(ui.bindAmountInput);
-  $('sev-last').addEventListener('input', renderWindow);   // 달력으로 고르거나 칸을 떠나며 0을 채워도 date-field 가 input 을 다시 보낸다
+  const syncWindow = watchDateValue($('sev-last'), renderWindow);   // 조합 중엔 건너뛰고 날짜 글이 바뀔 때만 다시 그린다(같은 글이면 넣은 금액·금액 칸 오류 표시 유지 · C1b) · 칸을 떠나며 0을 채워도 date-field 가 input 을 다시 보낸다
   setupReveal('sev-mid-on', 'sev-mid-fields');
   setupReveal('sev-receipt', 'sev-receipt-fields', 'sev-receipt-off');
   setupHelp();
-  $('sev-form').addEventListener('submit', (e) => { e.preventDefault(); render(); });
-  renderWindow();
+  $('sev-form').addEventListener('submit', (e) => { e.preventDefault(); syncWindow(); render(); });   // 그린 뒤 날짜 글이 바뀌었으면 칸부터 다시 그린다(안전망 · C1b)
+  syncWindow();
   $('sev-result').replaceChildren(ui.node('p', 'card-note', GUIDE));
 }
 

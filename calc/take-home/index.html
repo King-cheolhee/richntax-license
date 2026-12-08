@@ -27,7 +27,7 @@
 <body>
 <div class="wrap">
 <header class="site-header">
-<p class="brand-eyebrow"><a href="https://www.richntax.com" target="_top" rel="noopener">세무법인 리치앤택스 · 세무정보</a></p>
+<p class="brand-eyebrow"><span>세무법인 리치앤택스 · 세무정보</span></p>
 <h1>급여 계산기: 퇴직금 · 최저임금 · 세후 월급</h1>
 <p class="hero-sub">기준일 2026년 12월 8일 · 적용 자료: 2026년 12월 지급분 4대보험 요율 · 근로소득 간이세액표(소득세법 시행령 별표 2, 2026.3.1. 이후) · 소득세법 비과세 한도</p>
 </header>
@@ -183,9 +183,6 @@
 </form>
 <div class="result-card" id="th-result" aria-live="polite"></div>
 
-<p class="assumption">가정: 2026년 12월 지급분 요율 · 이번 달 과세급여(세전 − 비과세) = 국민연금 기준소득월액 = 건강보험 보수월액 = 고용보험 보수 · 4대보험 모두 가입한 정상 월(입사 첫 달 아님) · 소득세는 근로소득 간이세액표(2026.3.1. 이후)</p>
-<div class="notice-band"><span>참고용 계산입니다. 실제 공제액은 회사의 보험료 신고 금액·연말정산·개인 사정에 따라 달라질 수 있습니다. 입력한 값은 저장하거나 전송하지 않습니다.</span></div>
-
 <div class="table-section">
   <h3>2026년 12월 지급분 근로자 부담 요율</h3>
   <div class="table-scroll">
@@ -206,7 +203,7 @@
 </section>
 
 <section id="basis" class="static-section" aria-labelledby="h2-basis">
-<h2 id="h2-basis">계산 기준</h2>
+<details class="fold"><summary><h2 id="h2-basis">계산 기준</h2><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
 <p class="answer basis-lead">기준일: 2026년 12월 8일. 아래 법령과 고시를 기준으로 계산합니다.</p>
 <dl class="basis-list">
 <div class="basis-row"><dt class="basis-term">국민연금</dt><dd class="basis-desc">근로자 4.75%. 기준소득월액은 천 원 미만 버림, 하한 410,000원·상한 6,590,000원(2026년 12월 지급분, 보건복지부 고시). 10원 미만 버림.</dd><dd class="basis-law">근거: 국민연금법 제88조 제3항·제117조, 부칙 &lt;법률 제20903호&gt; 제4조</dd></div>
@@ -218,19 +215,21 @@
 <div class="basis-row"><dt class="basis-term">필요한 세전 월급(역산)</dt><dd class="basis-desc">실수령액이 목표 이상이 되는 가장 작은 세전 월급(1원 단위)을 찾습니다. 보험료·세액 계단 때문에 세전이 1원 늘 때 실수령액이 줄기도 해서, 가장 먼저 목표에 닿는 금액을 찾습니다. 세전 100,000,000원 이하로 닿지 않으면 안내합니다.</dd></div>
 <div class="basis-row"><dt class="basis-term">비과세 수당</dt><dd class="basis-desc">식대·자가운전보조금·보육수당·생산직 연장·야간·휴일근로수당이 대상입니다. 보육수당 한도는 자녀 1명당이고, 생산직 연장·야간·휴일근로수당은 연 2,400,000원까지입니다. 한도를 넘는 금액과 요건을 채우지 못한 금액은 과세합니다.</dd><dd class="basis-law">근거: 소득세법 제12조 제3호 러목·자목·머목2)·더목, 시행령 제12조 제3호·제17조</dd></div>
 </dl>
+</details>
 </section>
 <section id="faq" class="static-section" aria-labelledby="h2-faq">
-<h2 id="h2-faq">자주 묻는 질문</h2>
+<details class="fold"><summary><h2 id="h2-faq">자주 묻는 질문</h2><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
 <div class="faq-list">
 <details open><summary><span>세후 월급 200만 원을 받으려면 세전 월급은 얼마여야 하나요?</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><p class="faq-answer">2026년 12월 지급분 요율, 공제대상가족 1명(본인), 8~20세 자녀 0명, 비과세 0원, 간이세액 100% 기준으로 세전 2,248,400원이 필요합니다. 국민연금 106,780원, 건강보험 80,820원, 장기요양보험 10,610원, 고용보험 20,230원, 소득세 27,240원, 지방소득세 2,720원을 합친 248,400원이 공제됩니다.</p></details>
 <details><summary><span>원천징수 비율 80%·100%·120%는 무엇인가요?</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><p class="faq-answer">근로자는 매달 떼는 소득세를 간이세액표 금액의 80%, 100%, 120% 가운데 고를 수 있습니다(소득세법 시행령 제194조). 1년 세금은 연말정산에서 확정되므로 비율은 매달 떼는 금액만 바꿉니다. 위 예에서 세후 200만 원을 받으려면 80%일 때 세전 2,241,740원, 120%일 때 세전 2,255,500원이 필요합니다. 비율을 곱한 소득세가 1,000원 미만이면 떼지 않습니다(소득세법 제86조).</p></details>
 <details><summary><span>4대보험료는 월급에서 얼마나 떼나요?</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><p class="faq-answer">2026년 12월 지급분 근로자 몫은 국민연금 4.75%, 건강보험 3.595%, 장기요양보험 건강보험료의 13.14%, 고용보험 0.9%입니다. 국민연금은 천 원 미만을 버린 기준소득월액(410,000~6,590,000원)에 곱하고, 보험료마다 10원 미만은 버립니다. 이 계산기는 비과세를 뺀 이번 달 과세급여를 보험료 기준 금액으로 봅니다. 실제 보험료는 회사가 신고한 보수월액으로 매겨 조금 다를 수 있습니다.</p></details>
 <details><summary><span>비과세 식대는 세후 월급에 어떻게 반영되나요?</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><p class="faq-answer">식대(월 200,000원까지), 자가운전보조금(월 200,000원까지), 6세 이하 자녀 보육수당(1명당 월 200,000원까지)처럼 비과세인 금액은 소득세와 4대보험 계산에서 빠집니다. 세전 월급에는 비과세 수당을 포함해 넣고 비과세 칸에 그 금액을 따로 넣으면, 비과세 요건을 갖춘 경우 한도까지는 빼고 한도를 넘는 부분만 과세로 계산합니다. 요건을 갖추지 못한 금액은 전액 과세입니다(예: 회사에서 식사를 현물로 따로 받으면 현금 식대는 과세). 위 예에서 식대 200,000원을 비과세로 받으면 세후 200만 원에 필요한 세전 월급이 2,217,860원으로 줄어듭니다.</p></details>
 </div>
+</details>
 </section>
 </main>
 <footer class="wrap site-footer">
-© 세무법인 리치앤택스 · 이 계산기는 참고용입니다 · <a href="https://www.richntax.com" target="_top" rel="noopener">www.richntax.com</a>
+© 세무법인 리치앤택스 · 이 계산기는 참고용입니다
 </footer>
 </body>
 </html>

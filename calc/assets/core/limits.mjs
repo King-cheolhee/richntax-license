@@ -1,11 +1,11 @@
 // [층 core] 입력 검증·자릿수 상한(구현계획서 v1 §4.1 «입력 한도»). 한도를 넘거나 꼴이 틀리면 예외 대신 { ok:false, reason } 을 돌려준다.
-// 금액 칸 0 ~ 1,000,000,000원(10자리 넘으면 거부) · 날짜 1990-01-01 ~ 2100-12-31 · 주 소정시간 0 초과 40 이하 · 가족 수 1 ~ 11.
+// 금액 칸 0 ~ 1,000,000,000원(10자리 넘으면 거부) · 날짜 1900-01-01 ~ 2099-12-31(D39) · 주 소정시간 0 초과 40 이하 · 가족 수 1 ~ 11.
 import { floorDiv } from './money.mjs';
 import { parseIsoDate } from './dates.mjs';
 
 export const AMOUNT_MAX = 1000000000;
-export const DATE_MIN = '1990-01-01';
-export const DATE_MAX = '2100-12-31';
+export const DATE_MIN = '1900-01-01';
+export const DATE_MAX = '2099-12-31';
 export const WEEKLY_MINUTES_MAX = 2400;
 export const FAMILY_MIN = 1;
 export const FAMILY_MAX = 11;
