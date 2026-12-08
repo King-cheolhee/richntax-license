@@ -20,135 +20,159 @@
 {"@type":"Organization","name":"세무법인 리치앤택스","url":"https://www.richntax.com"}
 ]}
 </script>
+<!-- 디자인 G2(D40): 계산기(D36)와 같은 톤: 나눔스퀘어 공식 woff · 색 토큰 · 모서리 6/8px · 그림자·이모지·줄표 없음 · 누르는 곳 44px 이상.
+     아임웹 상자(휴대폰 폭 314px) 안에서 두 탭이 한 줄로 들어가게 탭 이름을 짧게(«인허가 서류 조회»·«셀프 사업자등록»). -->
 <style>
-  :root { --blue:#2563EB; --blue-d:#1D4ED8; --ink:#1F2937; --gray:#6B7280; --line:#E5E7EB; }
-  * { box-sizing: border-box; }
-  .htx { font-family: "imweb Sans", "Apple SD Gothic Neo", "Malgun Gothic", "Nanum Gothic", "Noto Sans", sans-serif;
-         max-width: 640px; margin: 0 auto; padding: 16px; color: var(--ink); }
-  .htx-title { font-size: 20px; font-weight: 800; }
-  .htx-desc { font-size: 13.5px; color: var(--gray); margin: 6px 0 14px; line-height: 1.5; }
-  .htx-bar { display: flex; gap: 8px; }
-  .htx-bar input { flex: 1; padding: 13px 14px; border: 1px solid #D1D5DB; border-radius: 10px;
-                   font-size: 15px; outline: none; }
-  .htx-bar input:focus { border-color: var(--blue); }
-  .htx-bar button { padding: 0 20px; border: none; border-radius: 10px; background: var(--blue);
-                    color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
-  .htx-bar button:hover { background: var(--blue-d); }
-  .htx-hint { font-size: 11.5px; color: var(--gray); margin: 7px 2px 0; }
-  .htx-results { margin-top: 14px; }
-  .htx-empty { text-align: center; color: #9CA3AF; font-size: 13.5px; padding: 30px 10px; line-height: 1.7; }
-  .htx-group { border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; overflow: hidden; }
-  .htx-ghead { width: 100%; display: flex; align-items: center; gap: 10px; padding: 13px 15px;
-               background: #F9FAFB; border: none; cursor: pointer; text-align: left; }
-  .htx-ghead:hover { background: #EFF6FF; }
-  .htx-gname { font-size: 14.5px; font-weight: 700; }
-  .htx-gcount { font-size: 11.5px; font-weight: 600; color: var(--blue); margin-left: 6px; }
-  .htx-gex { font-size: 11.5px; color: var(--gray); margin-top: 3px; }
-  .htx-arrow { margin-left: auto; color: #9CA3AF; font-size: 12px; flex-shrink: 0; }
-  .htx-item { border-top: 1px solid #F3F4F6; background: #fff; }
-  .htx-irow { width: 100%; display: flex; align-items: center; gap: 8px; padding: 12px 15px;
-              border: none; background: none; cursor: pointer; text-align: left; }
-  .htx-irow:hover { background: #F8FAFF; }
-  .htx-code { color: var(--blue); font-family: ui-monospace, monospace; font-size: 12px; flex-shrink: 0; }
-  .htx-iname { font-size: 13.5px; font-weight: 600; }
-  .htx-badge { margin-left: auto; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; flex-shrink: 0; }
-  .htx-need { background: #FEF3C7; color: #92400E; }
-  .htx-none { background: #ECFDF5; color: #047857; }
-  .htx-detail { padding: 4px 15px 14px; background: #FBFCFE; border-top: 1px dashed #E5E7EB; }
-  .htx-lic { padding: 10px 12px; border: 1px solid #EEF2FF; border-radius: 9px; margin-top: 8px; background: #fff; }
-  .htx-lic-head { font-size: 13px; font-weight: 700; }
-  .htx-cl { display: inline-block; font-size: 11px; font-weight: 800; color: #fff; background: var(--blue);
-            padding: 2px 8px; border-radius: 6px; margin-right: 6px; }
-  .htx-lic-grid { font-size: 12.5px; color: #374151; margin-top: 6px; line-height: 1.65; }
-  .htx-lic-grid b { color: #111827; font-weight: 700; }
-  .htx-none-msg { font-size: 12.5px; color: #047857; padding: 8px 2px; }
-  .htx-more { width: 100%; padding: 11px; border: 1px dashed #D1D5DB; border-radius: 9px; background: #fff;
-              color: var(--blue); font-size: 13px; font-weight: 600; cursor: pointer; }
-  .htx-foot { font-size: 11.5px; color: var(--gray); margin-top: 16px; padding-top: 12px;
-              border-top: 1px solid var(--line); line-height: 1.6; }
-  .htx-browse { margin-top: 14px; }
-  .htx-browse a { display: block; text-align: center; padding: 12px; border: 1px solid var(--line);
-                  border-radius: 10px; background: #F9FAFB; color: var(--blue); font-size: 13px;
-                  font-weight: 600; text-decoration: none; }
-  .htx-browse a:hover { background: #EFF6FF; border-color: var(--blue); }
-  /* 돋보기 버튼 + 적용기준 모달 */
-  .htx-desc-btn { flex-shrink: 0; width: 27px; height: 27px; border: 1px solid var(--line); border-radius: 7px;
-                  background: #fff; cursor: pointer; font-size: 13px; line-height: 1; padding: 0; }
-  .htx-desc-btn:hover { background: #EFF6FF; border-color: var(--blue); }
-  .htx-modal-bg { position: fixed; inset: 0; z-index: 2147483000; background: rgba(15,23,42,0.5);
-                  display: none; align-items: center; justify-content: center; padding: 16px; }
-  .htx-modal { background: #fff; border-radius: 14px; max-width: 520px; width: 100%; max-height: 80vh;
-               display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
-  .htx-modal-h { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 16px 18px 10px; }
-  .htx-modal-title { font-size: 15px; font-weight: 800; line-height: 1.4; }
-  .htx-modal-x { width: 30px; height: 30px; border: 1px solid var(--line); border-radius: 8px; background: #fff;
-                 cursor: pointer; flex-shrink: 0; font-size: 14px; color: var(--gray); }
-  .htx-modal-body { padding: 4px 18px 18px; overflow-y: auto; font-size: 13.5px; color: #374151; line-height: 1.75; white-space: pre-wrap; }
-  .htx-modal-sub { font-size: 11.5px; color: var(--blue); font-weight: 700; margin-bottom: 8px; }
-  /* ── 기능 탭 + 화면 전환 ── */
-  body { margin: 0; font-family: "imweb Sans","Apple SD Gothic Neo","Malgun Gothic","Nanum Gothic","Noto Sans",sans-serif; }
-  .htx-tabs { display: flex; gap: 6px; max-width: 640px; margin: 0 auto; padding: 14px 16px 0; }
-  .htx-tab { flex: 1; padding: 12px 8px; border: 1px solid var(--line); border-bottom: none;
-             border-radius: 10px 10px 0 0; background: #F9FAFB; color: var(--gray);
-             font-size: 13.5px; font-weight: 700; cursor: pointer; line-height: 1.35; }
-  .htx-tab:hover { background: #EFF6FF; color: var(--blue); }
-  .htx-tab.active { background: #fff; color: var(--blue); box-shadow: 0 -2px 0 var(--blue) inset; }
-  .htx-screen { display: none; }
-  .htx-screen.active { display: block; }
-  /* ── 준비 중(사업자등록) ── */
-  .htx-coming { max-width: 640px; margin: 0 auto; padding: 48px 20px; text-align: center; color: var(--ink); }
-  .htx-coming .ico { font-size: 42px; }
-  .htx-coming h3 { font-size: 18px; font-weight: 800; margin: 16px 0 8px; }
-  .htx-coming p { font-size: 13.5px; color: var(--gray); line-height: 1.75; margin: 0; }
+  @font-face { font-family: "NanumSquare"; font-style: normal; font-weight: 400; font-display: swap; src: url("https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquare/NanumSquareR.woff") format("woff"); }
+  @font-face { font-family: "NanumSquare"; font-style: normal; font-weight: 700; font-display: swap; src: url("https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquare/NanumSquareB.woff") format("woff"); }
+  @font-face { font-family: "NanumSquare"; font-style: normal; font-weight: 800; font-display: swap; src: url("https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquare/NanumSquareEB.woff") format("woff"); }
+  /* 가운뎃점(U+00B7)만 시스템 글꼴로: 나눔스퀘어의 «·»는 폭이 넓어 «인 · 허가»처럼 보인다. 글자는 그대로. */
+  @font-face { font-family: "DotNarrow"; src: local("Malgun Gothic"), local("MalgunGothic"), local("Apple SD Gothic Neo"), local("AppleSDGothicNeo-Regular"), local("Noto Sans KR"), local("NotoSansKR-Regular"), local("Noto Sans CJK KR"); unicode-range: U+00B7; }
+  :root { --bg:#FFFFFF; --surface:#F3F4F6; --line:#E5E7EB; --border:#D1D5DB; --head:#0B1530; --navy:#13234A; --body:#323232;
+          --muted:#6B7280; --tab:#4B5563; --blue:#0A6CF0; --blue-hover:#0959C8; --link:#1D4ED8; --need:#B45309; --none:#047857;
+          --notice-bg:#FFF8E8; --notice-border:#E0A72B; --notice-text:#6B4E0A;
+          --font:"DotNarrow","NanumSquare","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,sans-serif; }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--body); font-family: var(--font); font-size: 16px; line-height: 1.6;
+         word-break: keep-all; overflow-wrap: break-word; }
+  button, input { font-family: inherit; }
+  b { font-weight: 700; }
+  .nw { white-space: nowrap; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 6px; }
+  /* 결과 상자(.res-box)는 모서리를 둥글게 자르려고 overflow:hidden: 그 안 꽉 찬 단추는 초점 테두리를 안쪽에 그린다(바깥에 그리면 잘림). */
+  .res-box .grp-btn:focus-visible, .res-box .row-btn:focus-visible { outline-offset: -2px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 8px 16px 24px; }
+  .chev { flex-shrink: 0; width: 16px; height: 16px; color: var(--muted); }
+  [aria-expanded="true"] > .chev, [aria-expanded="true"] > .row-right > .chev { transform: rotate(180deg); }
+  /* 탭 */
+  .tabs { display: flex; border-bottom: 1px solid var(--line); }
+  .tab { flex: 1 1 50%; min-width: 0; min-height: 48px; padding: 0 8px; border: 0; background: var(--bg); color: var(--tab);
+         font-size: 16px; font-weight: 700; line-height: 1.25; cursor: pointer; position: relative; }
+  .tab:hover { color: var(--head); }
+  .tab[aria-selected="true"] { color: var(--head); }
+  .tab[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--navy); }
+  /* 제목·검색 */
+  h1 { margin: 24px 0 0; font-weight: 800; font-size: 24px; line-height: 1.3; letter-spacing: -0.02em; color: var(--head); }
+  .desc { margin: 8px 0 0; font-size: 15px; }
+  .search { margin-top: 20px; }
+  .search label { display: block; margin-bottom: 8px; font-weight: 700; font-size: 15px; }
+  .search-row { display: flex; gap: 8px; }
+  .search input { flex: 1 1 auto; min-width: 0; height: 48px; padding: 0 14px; border: 1px solid var(--border); border-radius: 6px;
+                  background: var(--bg); color: var(--body); font-size: 16px; }
+  .search input:focus { border-color: var(--blue); outline: none; box-shadow: 0 0 0 1px var(--blue); }
+  .search input::placeholder { color: var(--muted); }
+  .search button { flex: 0 0 auto; min-width: 72px; height: 48px; padding: 0 16px; border: 0; border-radius: 6px; background: var(--blue);
+                   color: #FFFFFF; font-size: 16px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+  .search button:hover { background: var(--blue-hover); }
+  .hint { margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+  /* 결과 */
+  .results { margin-top: 24px; }
+  .empty { margin: 0; padding: 32px 16px; text-align: center; font-size: 15px; color: var(--muted); border: 1px solid var(--line); border-radius: 8px; }
+  .res-box { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .grp + .grp { border-top: 1px solid var(--line); }
+  .grp-btn, .row-btn { width: 100%; border: 0; background: var(--bg); color: var(--body); text-align: left; cursor: pointer;
+                       display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .grp-btn { min-height: 56px; padding: 12px 16px; }
+  .grp-btn:hover, .row-btn:hover { background: var(--surface); }
+  .grp-btn[aria-expanded="true"] { background: var(--surface); }
+  .grp-text { min-width: 0; flex: 1 1 auto; }
+  .grp-name { font-weight: 700; font-size: 16px; color: var(--head); }
+  .grp-count { margin-left: 8px; font-size: 14px; color: var(--muted); }
+  .grp-ex { display: block; margin-top: 2px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+  .row { border-top: 1px solid var(--line); }
+  .row-btn { min-height: 52px; padding: 12px 16px; }
+  .row-main { min-width: 0; flex: 1 1 auto; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+  .row-code { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .row-name { font-weight: 700; font-size: 16px; }
+  .row-right { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; }
+  .st { font-weight: 700; font-size: 14px; white-space: nowrap; }
+  .st.need { color: var(--need); }
+  .st.none { color: var(--none); }
+  .row-panel { padding: 4px 16px 16px; }
+  .lic + .lic { margin-top: 16px; }
+  .lic-h { margin: 0 0 6px; font-weight: 700; font-size: 15px; color: var(--head); }
+  .kind { color: var(--navy); margin-right: 6px; }
+  .lic table { width: 100%; border-collapse: collapse; }
+  .lic th, .lic td { padding: 7px 0; border-top: 1px solid var(--line); vertical-align: top; text-align: left; }
+  .lic tr:last-child th, .lic tr:last-child td { border-bottom: 1px solid var(--line); }
+  .lic th { width: 76px; padding-right: 8px; font-weight: 400; font-size: 14px; color: var(--muted); }
+  .lic td { font-size: 15px; }
+  .none-msg { margin: 0; font-size: 15px; color: var(--none); }
+  .crit-btn { margin-top: 8px; min-height: 44px; padding: 8px 0; border: 0; background: transparent; color: var(--link);
+              font-size: 14px; font-weight: 700; text-decoration: underline; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .crit-btn .chev { color: var(--link); }
+  .crit { margin-top: 4px; padding-left: 12px; border-left: 3px solid var(--line); font-size: 15px; }
+  .crit p { margin: 0; }
+  .crit .crit-label { margin-bottom: 4px; font-size: 14px; color: var(--muted); }
+  .crit .crit-sub { margin: 12px 0 4px; font-weight: 700; font-size: 14px; color: var(--head); }
+  .crit ul { margin: 0; padding-left: 18px; font-size: 14px; }
+  .more { width: 100%; min-height: 48px; margin-top: 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg);
+          color: var(--link); font-size: 15px; font-weight: 700; cursor: pointer; }
+  .more:hover { background: var(--surface); }
+  /* 둘러보기·안내 */
+  .browse { margin-top: 32px; min-height: 52px; padding: 12px 16px; border: 1px solid var(--border); border-radius: 6px; color: var(--link);
+            font-weight: 700; font-size: 16px; text-decoration: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .browse:hover { background: var(--surface); }
+  .browse .chev { color: var(--link); }
+  .notice { margin-top: 24px; padding: 12px 14px; border: 1px solid var(--notice-border); border-radius: 6px; background: var(--notice-bg);
+            color: var(--notice-text); font-size: 14px; line-height: 1.6; }
+  .base-date { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+  .coming { padding-top: 40px; }
+  .coming h2 { margin: 0; font-weight: 800; font-size: 22px; line-height: 1.35; color: var(--head); }
+  .coming p { margin: 8px 0 0; }
+  @media (max-width: 399px) {
+    .tab { font-size: 15px; padding: 0 4px; }
+    h1 { font-size: 21px; }
+    .lic table, .lic tbody { display: block; width: 100%; }
+    .lic th, .lic td, .lic tr:last-child th, .lic tr:last-child td { display: block; width: auto; border: 0; padding: 0; }
+    .lic tr { display: block; padding: 6px 0; border-top: 1px solid var(--line); }
+    .lic tr:last-child { border-bottom: 1px solid var(--line); }
+    .lic th { font-size: 13px; }
+  }
+  @media (min-width: 640px) { .wrap { padding: 8px 24px 24px; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
 </style>
 </head>
 <body>
-<!-- 상단 기능 탭 -->
-<div class="htx-tabs">
-  <button class="htx-tab active" data-screen="license" type="button">🔍 인허가 서류·업종 조회</button>
-  <button class="htx-tab" data-screen="register" type="button">📝 셀프 사업자등록하기</button>
-</div>
+<main class="wrap">
+  <div class="tabs" role="tablist" aria-label="기능 선택">
+    <button class="tab" type="button" role="tab" id="tabLicense" aria-selected="true" aria-controls="scrLicense" data-screen="license">인허가 서류 조회</button>
+    <button class="tab" type="button" role="tab" id="tabRegister" aria-selected="false" aria-controls="scrRegister" data-screen="register" tabindex="-1">셀프 사업자등록</button>
+  </div>
 
-<!-- 화면 1: 인허가 서류·업종 조회 (기존 위젯 그대로) -->
-<div class="htx htx-screen active" id="scrLicense">
-  <div class="htx-title">🔍 업종별 인허가 서류 안내</div>
-  <div class="htx-desc">사업하실 업종을 검색하면, 사업자등록 시 필요한 <b>인·허가 서류</b>(근거법령·제출서류·접수기관)를 알려드립니다.</div>
-  <div class="htx-bar">
-    <input id="htxQ" placeholder="예: 음식점, 카페, 미용실, 학원, 쇼핑몰" autocomplete="off">
-    <button id="htxBtn">검색</button>
-  </div>
-  <div class="htx-hint">큰 키워드로 검색하면 관련 업종을 묶어 보여드립니다. 초성(예: ㅇㅅㅈ)·업종코드(숫자)도 가능합니다.</div>
-  <div id="htxResults" class="htx-results">
-    <div class="htx-empty">찾으시는 업종의 키워드를 입력하고 <b>검색</b>을 눌러주세요.</div>
-  </div>
-  <div class="htx-browse">
-    <a href="/guide/">📂 검색 대신 <b>업종 분류로 둘러보기</b> — 업종별 인허가 서류 안내(전체 78개 분류)</a>
-  </div>
-  <div class="htx-foot">
-    ⚠ 본 정보는 <b>참고용</b>입니다. 인허가 요건·제출서류·접수기관은 법령 개정 및 지자체 조례에 따라 바뀔 수 있으므로,
-    실제 사업자등록·영업 개시 전 반드시 <b>관할기관(시·군·구청 등)</b>에 최신 요건을 확인하시기 바랍니다.
-    <span id="htxMeta"></span>
-  </div>
-</div>
-
-<div class="htx-modal-bg" id="htxModalBg">
-  <div class="htx-modal">
-    <div class="htx-modal-h">
-      <div class="htx-modal-title" id="htxModalTitle"></div>
-      <button class="htx-modal-x" id="htxModalX" aria-label="닫기">✕</button>
+  <!-- 화면 1: 인허가 서류 조회 -->
+  <section id="scrLicense" role="tabpanel" aria-labelledby="tabLicense">
+    <h1>업종별 인허가 서류 안내</h1>
+    <p class="desc">사업하실 업종을 검색하면, 사업자등록 시 필요한 <b>인·허가 서류</b>(근거법령·제출서류·접수기관)를 알려드립니다.</p>
+    <form class="search" id="htxForm" role="search" novalidate>
+      <label for="htxQ">업종 검색</label>
+      <div class="search-row">
+        <input id="htxQ" type="search" placeholder="예: 음식점, 카페, 미용실, 학원, 쇼핑몰" autocomplete="off" enterkeyhint="search" aria-describedby="htxHint">
+        <button id="htxBtn" type="submit"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg>검색</button>
+      </div>
+      <p class="hint" id="htxHint">큰 키워드로 검색하면 관련 업종을 묶어 보여드립니다. 초성(예: ㅇㅅㅈ)·업종코드(숫자)도 가능합니다.</p>
+    </form>
+    <p id="htxStatus" class="sr-only" role="status"></p>
+    <div id="htxResults" class="results">
+      <p class="empty">찾으시는 업종의 키워드를 입력하고 <b>검색</b>을 눌러주세요.</p>
     </div>
-    <div class="htx-modal-body"><div class="htx-modal-sub">📖 적용기준 · 이 업종이 어떤 일인지</div><div id="htxModalBody"></div></div>
-  </div>
-</div>
+    <a class="browse" href="/guide/"><span>검색 대신 업종 분류로 둘러보기(전체 78개 분류)</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"></polyline></svg></a>
+    <div class="notice" role="note">
+      본 정보는 <b>참고용</b>입니다. 인허가 요건·제출서류·접수기관은 법령 개정 및 지자체 조례에 따라 바뀔 수 있으므로,
+      실제 사업자등록·영업 개시 전 반드시 <b>관할기관(시·군·구청 등)</b>에 최신 요건을 확인하시기 바랍니다.
+    </div>
+    <p class="base-date" id="htxMeta"></p>
+  </section>
 
-<!-- 화면 2: 셀프 사업자등록하기 (준비 중 — Task B에서 구현) -->
-<div class="htx-screen" id="scrRegister">
-  <div class="htx-coming">
-    <div class="ico">🚧</div>
-    <h3>셀프 사업자등록하기 — 준비 중입니다</h3>
-    <p>정보를 입력하시면 <b>사업자등록 신청서 작성</b>을 도와드리는<br>기능을 준비하고 있어요. 곧 제공됩니다.</p>
-  </div>
-</div>
+  <!-- 화면 2: 셀프 사업자등록 (준비 중) -->
+  <section id="scrRegister" class="coming" role="tabpanel" aria-labelledby="tabRegister" tabindex="0" hidden>
+    <h2>셀프 사업자등록하기: 준비 중입니다</h2>
+    <p>정보를 입력하시면 <b>사업자등록 신청서 작성</b>을 도와드리는 기능을 준비하고 있어요. 곧 제공됩니다.</p>
+  </section>
+</main>
 
 <script src="data.js"></script>
 <script>
@@ -248,102 +272,167 @@
   }
 
   // ── 렌더링 ──
+  /* descParts 시작: server/lib/guide-parts.mjs 의 esc·cellText·descParts 와 같은 규칙의 ES5 사본(짝 시험 tests/site/guide-design.test.mjs 가 전체 데이터로 대조) */
   function esc(s){ return (s==null?'':String(s)).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function cellText(s){
+    return esc(s).replace(/([,/])(?=\S)/g, '$1<wbr>').replace(/(\S)(?=\(|제\d+조)/g, '$1<wbr>').replace(/(및|에관한|위한)(?=\S)/g, '$1<wbr>')
+    .replace(/\d+(?:\.\d+)?㎡/g, '<span class="nw">$&</span>');
+  }
+  function descParts(desc){
+    var out = [], MARK = /^<\s*(예\s*시|제\s*외)\s*>+\s*(.*)$/, BULLET = /^[·･∙․]\s*/;
+    String(desc || '').split(/\r?\n/).forEach(function(raw){
+      var line = raw.trim(); if(!line) return;
+      var m = MARK.exec(line);
+      if(m){
+        out.push({ t: 'h', s: m[1].replace(/\s+/g, '') });
+        if(m[2]) out.push({ t: 'li', s: m[2].replace(BULLET, '') });
+      }
+      else if(BULLET.test(line)) out.push({ t: 'li', s: line.replace(BULLET, '') });
+      else out.push({ t: 'p', s: line.replace(/^◦\s*/, '') });
+    });
+    return out;
+  }
+  /* descParts 끝 */
+  function descHtml(desc){
+    var h = '', inList = false;
+    descParts(desc).forEach(function(p){
+      if(p.t === 'li' && !inList){ h += '<ul>'; inList = true; }
+      if(p.t !== 'li' && inList){ h += '</ul>'; inList = false; }
+      h += p.t === 'li' ? '<li>'+esc(p.s)+'</li>' : p.t === 'h' ? '<p class="crit-sub">'+esc(p.s)+'</p>' : '<p>'+esc(p.s)+'</p>';
+    });
+    return inList ? h + '</ul>' : h;
+  }
+  var CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>';
   var GROUP_STEP = 8;
-  var state = { groups: [], visible: GROUP_STEP, openG: {}, openI: {} };
+  var state = { groups: [], visible: 0 };
+  var DMAP = {};
+  DATA.forEach(function(r){ DMAP[r.code] = r; });
 
   function licBlock(lic){
-    if(!lic || !lic.length) return '<div class="htx-none-msg">✓ 이 업종은 별도의 인·허가가 필요 없습니다. (일반 사업자등록만으로 가능)</div>';
-    var h = '';
-    lic.forEach(function(l){
-      h += '<div class="htx-lic"><div class="htx-lic-head"><span class="htx-cl">'+esc(l.cl)+'</span>'+esc(l.applc)+'</div>'
-        + '<div class="htx-lic-grid"><b>근거법령</b> '+esc(l.law||'-')+'<br><b>제출서류</b> '+esc(l.doc||'-')
-        + ' &nbsp;·&nbsp; <b>접수기관</b> '+esc(l.org||'-')
-        + (l.remark ? '<br><b>비고</b> '+esc(l.remark) : '')+'</div></div>';
-    });
-    return '<div>'+h+'</div>';
+    if(!lic || !lic.length) return '<p class="none-msg">이 업종은 별도의 인·허가가 필요 없습니다. (일반 사업자등록만으로 가능)</p>';
+    return lic.map(function(l){
+      var rows = [['근거법령', l.law], ['제출서류', l.doc], ['접수기관', l.org], ['비고', l.remark]].filter(function(x){ return x[1]; });
+      return '<div class="lic"><p class="lic-h"><span class="kind">'+esc(l.cl)+'</span>'+cellText(l.applc)+'</p><table><tbody>'
+        + rows.map(function(x){ return '<tr><th scope="row">'+x[0]+'</th><td>'+cellText(x[1])+'</td></tr>'; }).join('')
+        + '</tbody></table></div>';
+    }).join('');
+  }
+  function detailHtml(r){
+    var h = licBlock(r.lic);
+    if(r.desc && String(r.desc).trim()){
+      h += '<button type="button" class="crit-btn" aria-expanded="false" aria-controls="htxC'+esc(r.code)+'"><span class="crit-txt">적용기준 보기</span>'+CHEV+'</button>'
+        + '<div class="crit" id="htxC'+esc(r.code)+'" hidden><p class="crit-label">적용기준 · 이 업종이 어떤 일인지</p>'+descHtml(r.desc)+'</div>';
+    }
+    return h;
+  }
+  function rowsHtml(g){
+    return g.items.map(function(it){
+      var has = it.lic && it.lic.length;
+      return '<div class="row"><button type="button" class="row-btn" aria-expanded="false" aria-controls="htxR'+esc(it.code)+'" data-i="'+esc(it.code)+'">'
+        + '<span class="row-main"><span class="row-code">'+esc(it.code)+'</span><span class="row-name">'+esc(it.cs)+'</span></span>'
+        + '<span class="row-right">'+(has ? '<span class="st need">인허가 필요</span>' : '<span class="st none">불필요</span>')+CHEV+'</span></button>'
+        + '<div class="row-panel" id="htxR'+esc(it.code)+'" hidden></div></div>';
+    }).join('');
+  }
+  function groupHtml(g, i){
+    return '<div class="grp"><button type="button" class="grp-btn" aria-expanded="false" aria-controls="htxG'+i+'" data-g="'+i+'">'
+      + '<span class="grp-text"><span class="grp-name">'+esc(g.cm)+'</span><span class="grp-count">'+g.count+'개</span>'
+      + (g.ex.length ? '<span class="grp-ex">예: '+esc(g.ex.join(' · '))+'</span>' : '')+'</span>'+CHEV+'</button>'
+      + '<div class="grp-panel" id="htxG'+i+'" hidden></div></div>';
+  }
+  function moreHtml(){
+    var left = state.groups.length - state.visible;
+    return left > 0 ? '<button type="button" class="more" id="htxMore">더 보기 ('+left+'개 그룹 더)</button>' : '';
+  }
+  function setOpen(btn, open){
+    var panel = document.getElementById(btn.getAttribute('aria-controls'));
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if(panel) panel.hidden = !open;
+    return panel;
+  }
+  function toggleGroup(btn){
+    var open = btn.getAttribute('aria-expanded') !== 'true';
+    var panel = setOpen(btn, open);
+    if(open && panel && !panel.firstChild) panel.innerHTML = rowsHtml(state.groups[+btn.getAttribute('data-g')]);
+  }
+  function toggleRow(btn){
+    var open = btn.getAttribute('aria-expanded') !== 'true';
+    var panel = setOpen(btn, open);
+    if(open && panel && !panel.firstChild) panel.innerHTML = detailHtml(DMAP[btn.getAttribute('data-i')]);
+  }
+  function toggleCrit(btn){
+    var open = btn.getAttribute('aria-expanded') !== 'true';
+    setOpen(btn, open);
+    btn.querySelector('.crit-txt').textContent = open ? '적용기준 닫기' : '적용기준 보기';
   }
 
+  // 짧은 상태 문장만 읽기 프로그램에 알린다(결과 목록 전체는 낭독하지 않게 결과 상자에는 aria-live 없음). 같은 문장이 이어지면 끝 공백을 바꿔 다시 알린다.
+  function announce(msg){
+    var st = document.getElementById('htxStatus');
+    st.textContent = st.textContent === msg ? msg + '\u00a0' : msg;
+  }
   function render(){
     var box = document.getElementById('htxResults');
     var groups = state.groups;
-    if(!groups.length){ box.innerHTML = '<div class="htx-empty">검색 결과가 없습니다.<br>다른 키워드로 검색해 보세요.</div>'; return; }
-    var html = '';
-    groups.slice(0, state.visible).forEach(function(g){
-      var go = !!state.openG[g.cm];
-      html += '<div class="htx-group"><button class="htx-ghead" data-g="'+esc(g.cm)+'">'
-        + '<span style="flex:1"><span class="htx-gname">'+esc(g.cm)+'<span class="htx-gcount">'+g.count+'개</span></span>'
-        + (g.ex.length ? '<div class="htx-gex">예: '+esc(g.ex.join(' · '))+'</div>' : '')+'</span>'
-        + '<span class="htx-arrow">'+(go?'▲':'▼')+'</span></button>';
-      if(go){
-        g.items.forEach(function(it){
-          var io = !!state.openI[it.code], has = it.lic && it.lic.length;
-          html += '<div class="htx-item"><div class="htx-irow" data-i="'+esc(it.code)+'" role="button" tabindex="0">'
-            + '<span class="htx-code">['+esc(it.code)+']</span>'
-            + '<span class="htx-iname">'+esc(it.cs)+'</span>'
-            + '<button class="htx-desc-btn" data-desc="'+esc(it.code)+'" title="이 업종이 어떤 일인지 보기" aria-label="적용기준 보기">🔍</button>'
-            + '<span class="htx-badge '+(has?'htx-need':'htx-none')+'">'+(has?'🔖 인허가 필요':'✓ 불필요')+'</span></div>';
-          if(io) html += '<div class="htx-detail">'+licBlock(it.lic)+'</div>';
-          html += '</div>';
-        });
-      }
-      html += '</div>';
-    });
-    if(groups.length > state.visible)
-      html += '<button class="htx-more" id="htxMore">+ 더 보기 ('+(groups.length-state.visible)+'개 그룹 더)</button>';
-    box.innerHTML = html;
+    if(!groups.length){ box.innerHTML = '<p class="empty">검색 결과가 없습니다.<br>다른 키워드로 검색해 보세요.</p>'; announce('검색 결과가 없습니다. 다른 키워드로 검색해 보세요.'); return; }
+    announce(groups.length + '개 분류를 찾았습니다.');
+    state.visible = Math.min(GROUP_STEP, groups.length);
+    box.innerHTML = '<div class="res-box" id="htxBox">'+groups.slice(0, state.visible).map(groupHtml).join('')+'</div>'+moreHtml();
+  }
+  function showMore(btn){
+    var from = state.visible;
+    state.visible = Math.min(from + GROUP_STEP, state.groups.length);
+    document.getElementById('htxBox').insertAdjacentHTML('beforeend', state.groups.slice(from, state.visible).map(function(g, k){ return groupHtml(g, from + k); }).join(''));
+    btn.insertAdjacentHTML('afterend', moreHtml());
+    btn.parentNode.removeChild(btn);
+    var next = document.querySelector('#htxBox .grp-btn[data-g="'+from+'"]');
+    if(next) next.focus();
   }
 
   function doSearch(){
     var q = document.getElementById('htxQ').value.trim();
-    if(q.length < 2){ document.getElementById('htxResults').innerHTML = '<div class="htx-empty">2글자 이상 입력해주세요. (예: 음식점, 카페)</div>'; return; }
-    var rows = search(q);
-    var top = groupByMedium(rows, q);
-    state.groups = top; state.visible = GROUP_STEP; state.openG = {}; state.openI = {};
-    if(top.length && top[0].score >= 1000) state.openG[top[0].cm] = true; // 강한 매칭 자동 펼침
+    var box = document.getElementById('htxResults');
+    if(q.length < 2){ box.innerHTML = '<p class="empty">2글자 이상 입력해주세요. (예: 음식점, 카페)</p>'; announce('2글자 이상 입력해주세요. (예: 음식점, 카페)'); return; }
+    var top = groupByMedium(search(q), q);
+    state.groups = top;
     render();
+    if(top.length && top[0].score >= 1000) toggleGroup(box.querySelector('.grp-btn[data-g="0"]')); // 강한 매칭 자동 펼침
   }
 
-  // 적용기준 돋보기 모달
-  var DMAP = {};
-  DATA.forEach(function(r){ DMAP[r.code] = r; });
-  function openDesc(code){
-    var r = DMAP[code]; if(!r) return;
-    document.getElementById('htxModalTitle').textContent = '[' + r.code + '] ' + (r.cs || '');
-    document.getElementById('htxModalBody').textContent = (r.desc && String(r.desc).trim()) ? r.desc : '적용기준 정보가 없습니다.';
-    document.getElementById('htxModalBg').style.display = 'flex';
-  }
-  function closeDesc(){ document.getElementById('htxModalBg').style.display = 'none'; }
-  document.getElementById('htxModalBg').addEventListener('click', function(e){ if(e.target === this) closeDesc(); });
-  document.getElementById('htxModalX').addEventListener('click', closeDesc);
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeDesc(); });
-
-  // 이벤트 위임 (결과 영역)
+  // 이벤트 위임 (결과 영역): 단추 안에 단추 없음: 업종 줄·적용기준·묶음·더 보기가 모두 따로 된 단추
   document.getElementById('htxResults').addEventListener('click', function(e){
-    var db = e.target.closest('.htx-desc-btn');
-    if(db){ e.stopPropagation(); openDesc(db.getAttribute('data-desc')); return; }
-    var gh = e.target.closest('.htx-ghead'); var ir = e.target.closest('.htx-irow'); var mo = e.target.closest('#htxMore');
-    if(gh){ var g = gh.getAttribute('data-g'); state.openG[g] = !state.openG[g]; render(); }
-    else if(ir){ var i = ir.getAttribute('data-i'); state.openI[i] = !state.openI[i]; render(); }
-    else if(mo){ state.visible += GROUP_STEP; render(); }
+    var b = e.target.closest('button'); if(!b) return;
+    if(b.classList.contains('grp-btn')) toggleGroup(b);
+    else if(b.classList.contains('row-btn')) toggleRow(b);
+    else if(b.classList.contains('crit-btn')) toggleCrit(b);
+    else if(b.id === 'htxMore') showMore(b);
   });
-  document.getElementById('htxBtn').addEventListener('click', doSearch);
-  document.getElementById('htxQ').addEventListener('keydown', function(e){ if(e.key === 'Enter') doSearch(); });
+  document.getElementById('htxForm').addEventListener('submit', function(e){ e.preventDefault(); doSearch(); });
 
   // 메타(수집일자)
   if(META.collectedAt) document.getElementById('htxMeta').textContent =
-    ' · 기준일 ' + META.collectedAt + ' (업종 ' + META.codes + '개, 인허가 대상 ' + META.licensed + '개)';
+    '기준일 ' + META.collectedAt + ' (업종 ' + META.codes + '개, 인허가 대상 ' + META.licensed + '개)';
 
-  // ── 기능 탭 전환 ──
+  // ── 기능 탭 전환(좌우 화살표 키도) ──
+  var tabs = document.querySelectorAll('.tab');
   function showScreen(name){
-    var tabs = document.querySelectorAll('.htx-tab');
-    for(var i=0;i<tabs.length;i++){ tabs[i].classList.toggle('active', tabs[i].getAttribute('data-screen')===name); }
-    document.getElementById('scrLicense').classList.toggle('active', name==='license');
-    document.getElementById('scrRegister').classList.toggle('active', name==='register');
+    for(var i=0;i<tabs.length;i++){
+      var on = tabs[i].getAttribute('data-screen') === name;
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+      tabs[i].tabIndex = on ? 0 : -1;
+    }
+    document.getElementById('scrLicense').hidden = name !== 'license';
+    document.getElementById('scrRegister').hidden = name !== 'register';
   }
-  var tabBtns = document.querySelectorAll('.htx-tab');
-  for(var ti=0; ti<tabBtns.length; ti++){
-    tabBtns[ti].addEventListener('click', function(){ showScreen(this.getAttribute('data-screen')); });
+  for(var ti=0; ti<tabs.length; ti++){
+    tabs[ti].addEventListener('click', function(){ showScreen(this.getAttribute('data-screen')); });
+    tabs[ti].addEventListener('keydown', function(e){
+      if(e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      var other = this === tabs[0] ? tabs[1] : tabs[0];
+      showScreen(other.getAttribute('data-screen'));
+      other.focus();
+    });
   }
 })();
 </script>
