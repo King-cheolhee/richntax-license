@@ -1,34 +1,29 @@
-/* [층 ui] 계산기 바탕 CSS — 시안 v2(D26)에서 나눔: 색 토큰 · 기본 글꼴 · 머리 · 탭 메뉴 · 절 · 표 · 계산 기준 · FAQ · 바닥글.
-   구현계획서 v1 §9 반영: body{overflow-x:hidden} 없음(넘침은 요소 단위로 막는다) · 외부 글꼴 요청 없음(시스템 글꼴, §15 Q1 권장 ①)
-   · 휴대폰 탭 메뉴는 한 줄 가로 스크롤(§15 Q4 권장 ①). 부품(입력·단추·결과 카드)은 calc-components.css. */
+/* [층 ui] 계산기 바탕 CSS — 색 토큰 · 기본 글꼴 · 머리 · 탭 메뉴 · 절 · 표 · 계산 기준 · FAQ · 바닥글. 시안 v2(D26)에서 나눈 것을 시안 v3(D36 · AI 티 A1~A10)로 바꿈.
+   body{overflow-x:hidden} 없음(넘침은 요소 단위로 막는다) · 글꼴 = 나눔스퀘어(calc-fonts.css, D36⑤) · 탭 메뉴 = 계산기 3개 밑줄형(같은 폭 한 줄 · 가로 스크롤 없음, D36⑥)
+   · 모서리 2종(칸·단추 6px · 바깥 틀 8px) · 그림자·알약 없음 · 간격은 .wrap 의 좌우 여백과 섞이지 않게 위아래만 따로 준다. 부품(입력·단추·결과 명세서)은 calc-components.css. */
 :root {
   --bg: #FFFFFF;
-  --surface: #F9FAFB;
+  --surface: #F3F4F6;
   --border: #E5E7EB;
   --input-border: #D1D5DB;
   --navy-heading: #0B1530;
+  --navy: #13234A;
   --body: #323232;
   --muted: #6B7280;
+  --tab-inactive: #4B5563;
   --blue: #0A6CF0;
-  --blue-hover: #2563EB;
+  --blue-hover: #0959C8;
   --blue-text: #1D4ED8;
   --tint: #EFF6FF;
-  --card-bg: #13234A;
-  --card-border: rgba(140, 182, 255, 0.18);
-  --card-eyebrow: #8CB6FF;
-  --card-sub: #C3CEE6;
   --green-text: #047857;
-  --green-bg: #ECFDF5;
   --red-text: #B91C1C;
-  --red-bg: #FEF2F2;
   --notice-bg: #FFF8E8;
   --notice-border: #E0A72B;
-  --notice-text: #8A6410;
-  --shadow: 0 10px 28px rgba(20, 33, 61, 0.08);
-  --radius-card: 18px;
-  --radius-input: 12px;
-  --radius-pill: 999px;
-  --transition: 160ms ease;
+  --notice-text: #6B4E0A;
+  --radius-input: 6px;
+  --radius-card: 8px;
+  --transition: 150ms ease;
+  --font: "NanumSquare", "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", "Noto Sans KR", system-ui, sans-serif;
 }
 
 *, *::before, *::after {
@@ -49,39 +44,43 @@ body {
   padding: 0;
   background-color: var(--bg);
   color: var(--body);
-  font-family: "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", "Noto Sans KR", system-ui, sans-serif;
+  font-family: var(--font);
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.65;
+  font-variant-numeric: tabular-nums;
   word-break: keep-all;
   overflow-wrap: break-word;
 }
 
+/* 좌우 여백만 — 위아래 간격(머리 아래 · main 위)을 덮지 않게 축약형 padding 을 쓰지 않는다 */
 .wrap {
   width: 100%;
   max-width: 760px;
   margin: 0 auto;
-  padding: 0 16px;
+  padding-left: 16px;
+  padding-right: 16px;
 }
 
 .num {
   font-variant-numeric: tabular-nums;
 }
 
-/* 머리 */
+/* 머리 — 제목 묶음 아래 → 탭 줄: 모바일 28px · 데스크톱 32px */
 .site-header {
-  padding: 28px 0 20px;
+  padding: 16px 0 28px;
 }
 
 .brand-eyebrow {
-  font-size: 13px;
+  margin: 0;
+  font-size: 14px;
   font-weight: 700;
-  color: var(--blue-text);
-  letter-spacing: 0.02em;
-  margin: 0 0 8px;
 }
 
 .brand-eyebrow a {
-  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--blue-text);
   text-decoration: none;
 }
 
@@ -90,80 +89,59 @@ body {
 }
 
 h1 {
-  margin: 0 0 10px;
-  font-size: 32px;
-  line-height: 1.25;
+  margin: 4px 0 0;
+  font-size: 28px;
+  line-height: 1.3;
   font-weight: 800;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   color: var(--navy-heading);
 }
 
 .hero-sub {
-  margin: 0;
+  margin: 8px 0 0;
   font-size: 15px;
   color: var(--muted);
 }
 
-/* 탭 메뉴(고정) */
+/* 탭 메뉴(고정) — 흰 바탕 밑줄형, 계산기 3개를 같은 폭으로 한 줄(360px 에서도 가로 스크롤 없음) */
 .sticky-nav {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(6px);
-  padding: 10px 0 12px;
+  background: var(--bg);
   border-bottom: 1px solid var(--border);
 }
 
 .tab-bar {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 4px;
 }
 
 .tab-link {
-  flex: 1 1 auto;
-  min-height: 44px;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 48px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 4px;
-  padding: 8px 10px;
-  border-radius: 10px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--muted);
+  padding: 0 4px;
+  border-bottom: 3px solid transparent;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--tab-inactive);
   text-decoration: none;
   text-align: center;
   white-space: nowrap;
-  transition: background-color var(--transition), color var(--transition);
-}
-
-@media (max-width: 639px) {
-  .tab-bar {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin;
-  }
-  .tab-link {
-    flex: 0 0 auto;
-  }
+  transition: color var(--transition), border-color var(--transition);
 }
 
 a.tab-link:hover {
   color: var(--navy-heading);
-  background: var(--tint);
 }
 
 .tab-link[aria-current="page"] {
-  background: var(--blue);
-  color: #FFFFFF;
-  font-weight: 700;
+  color: var(--navy-heading);
+  border-bottom-color: var(--navy);
 }
 
 .tab-link.is-soon {
@@ -173,16 +151,13 @@ a.tab-link:hover {
 
 .soon-tag {
   font-size: 11px;
-  font-weight: 600;
-  padding: 1px 6px;
-  border-radius: var(--radius-pill);
-  background: var(--border);
+  font-weight: 400;
   color: var(--muted);
 }
 
-/* 절 */
+/* 절 — 탭 줄 → 첫 소제목(h2): 모바일 40px · 데스크톱 56px(main 위 여백 · 첫 절은 위 여백 0) */
 main {
-  padding-top: 28px;
+  padding-top: 40px;
 }
 
 .calc-section {
@@ -190,34 +165,25 @@ main {
 }
 
 .static-section {
-  margin-top: 56px;
+  margin-top: 72px;
   padding-top: 40px;
   border-top: 1px solid var(--border);
-  scroll-margin-top: 80px;
-}
-
-.eyebrow {
-  margin: 0 0 6px;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--blue-text);
+  scroll-margin-top: 64px;
 }
 
 h2 {
   margin: 0 0 12px;
   font-size: 24px;
-  line-height: 1.3;
+  line-height: 1.35;
   font-weight: 800;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   color: var(--navy-heading);
 }
 
 h3 {
   margin: 0 0 14px;
   font-size: 18px;
-  line-height: 1.35;
+  line-height: 1.4;
   font-weight: 700;
   color: var(--navy-heading);
 }
@@ -225,17 +191,35 @@ h3 {
 .answer {
   margin: 0 0 24px;
   font-size: 17px;
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--body);
 }
 
 .basis-lead {
   margin-bottom: 16px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+@media (min-width: 768px) {
+  .site-header {
+    padding: 24px 0 32px;
+  }
+  main {
+    padding-top: 56px;
+  }
+  .static-section {
+    margin-top: 96px;
+    padding-top: 56px;
+  }
 }
 
 @media (max-width: 399px) {
   h1 {
-    font-size: 26px;
+    font-size: 24px;
+  }
+  h2 {
+    font-size: 22px;
   }
 }
 
@@ -243,6 +227,7 @@ h3 {
 .assumption {
   margin: 16px 0 12px;
   font-size: 13px;
+  line-height: 1.6;
   color: var(--muted);
 }
 
@@ -253,16 +238,16 @@ h3 {
   margin: 0 0 12px;
   padding: 12px 14px;
   background: var(--notice-bg);
-  border-left: 4px solid var(--notice-border);
-  border-radius: 0 8px 8px 0;
-  font-size: 13px;
-  line-height: 1.5;
+  border: 1px solid var(--notice-border);
+  border-radius: var(--radius-input);
+  font-size: 14px;
+  line-height: 1.6;
   color: var(--notice-text);
 }
 
-/* 표 */
+/* 표 — 머리글은 줄바꿈 허용(360px 에서 4칸 연도 표가 잘리지 않게) · 숫자 칸만 한 줄 */
 .table-section {
-  margin-top: 36px;
+  margin-top: 40px;
 }
 
 .table-scroll {
@@ -273,14 +258,8 @@ h3 {
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 15px;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
-}
-
-@media (max-width: 479px) {
-  table {
-    font-size: 13px;
-  }
 }
 
 caption {
@@ -292,29 +271,36 @@ caption {
 
 thead th {
   padding: 10px 8px;
-  border-bottom: 2px solid var(--navy-heading);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
   color: var(--navy-heading);
   font-weight: 700;
   text-align: left;
+  vertical-align: bottom;
 }
 
 thead th.num-col,
 tbody td.num-col {
   text-align: right;
+}
+
+tbody td.num-col {
   white-space: nowrap;
 }
 
 tbody th,
 tbody td {
-  padding: 11px 8px;
+  padding: 10px 8px;
   border-bottom: 1px solid var(--border);
   color: var(--body);
   font-weight: 400;
   text-align: left;
+  vertical-align: top;
 }
 
 tbody tr.is-highlight {
-  background: var(--tint);
+  background: var(--surface);
 }
 
 tbody tr.is-highlight th,
@@ -323,34 +309,31 @@ tbody tr.is-highlight td {
   color: var(--navy-heading);
 }
 
-/* 계산 기준 */
+@media (max-width: 479px) {
+  table {
+    font-size: 13px;
+  }
+  thead th,
+  tbody th,
+  tbody td {
+    padding: 8px 4px;
+  }
+}
+
+/* 계산 기준 — 무엇을·어떻게(desc)를 먼저, 근거 법령은 그 아래 작은 회색 줄(basis-law) */
 .basis-list {
   margin: 16px 0 0;
   border-top: 1px solid var(--border);
 }
 
 .basis-row {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 14px 0;
+  padding: 16px 0;
   border-bottom: 1px solid var(--border);
 }
 
-@media (min-width: 640px) {
-  .basis-row {
-    flex-direction: row;
-    gap: 20px;
-  }
-  .basis-term {
-    width: 180px;
-    flex-shrink: 0;
-  }
-}
-
 .basis-term {
-  margin: 0;
-  font-size: 15px;
+  margin: 0 0 4px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--navy-heading);
 }
@@ -362,8 +345,16 @@ tbody tr.is-highlight td {
   color: var(--body);
 }
 
+.basis-law {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
 /* FAQ */
 .faq-list {
+  margin-top: 20px;
   border-top: 1px solid var(--border);
 }
 
@@ -407,8 +398,8 @@ details[open] summary svg {
 
 /* 바닥글 */
 .site-footer {
-  margin-top: 56px;
-  padding: 24px 16px 40px;
+  margin-top: 72px;
+  padding: 20px 16px 40px;
   border-top: 1px solid var(--border);
   text-align: center;
   font-size: 13px;
@@ -416,7 +407,16 @@ details[open] summary svg {
 }
 
 .site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--muted);
+}
+
+@media (min-width: 768px) {
+  .site-footer {
+    margin-top: 96px;
+  }
 }
 
 a:focus-visible,

@@ -11,7 +11,7 @@ const YEAR_MAX = 2100;
 const CAR_CHECKS = ['ownOrLeasedInOwnName', 'drivesSelf', 'businessUse', 'companyStandardInsteadOfActualCost'];
 const MEAL_IN_KIND_WARNING = Object.freeze({
   code: 'MEAL_IN_KIND',
-  message: '식사를 현물(구내식당·식권 등)로 제공받으면 현금 식대는 비과세가 아닙니다 — 현금 식대 전액을 과세로 계산했습니다.',
+  message: '식사를 현물(구내식당·식권 등)로 제공받으면 현금 식대는 비과세가 아닙니다. 현금 식대 전액을 과세로 계산했습니다.',
 });
 
 function amounts(input, fields) {

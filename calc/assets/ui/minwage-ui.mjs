@@ -183,16 +183,16 @@ function thresholdChart(nowMin, nowPay, thresholdPay) {
   const svg = svgEl('svg', { width: 360, height: 150, viewBox: '0 0 360 150', role: 'img',
     'aria-label': `주 ${ui.minutesText(nowMin)} ${ui.wonText(nowPay)}에서 주 15시간 ${ui.wonText(thresholdPay)}으로 주휴시간 때문에 금액이 오릅니다` });
   svg.append(
-    svgEl('line', { x1: 28, y1: 120, x2: 332, y2: 120, stroke: '#C3CEE6', 'stroke-width': 1.2 }),
-    svgEl('line', { x1: 100, y1: 120, x2: 100, y2: 82, stroke: '#8CB6FF', 'stroke-width': 1.8 }),
-    svgEl('circle', { cx: 100, cy: 82, r: 4.5, fill: '#8CB6FF' }),
-    svgEl('text', { x: 100, y: 68, 'text-anchor': 'middle', fill: '#FFFFFF', 'font-size': 13, 'font-weight': 700 }, ui.wonText(nowPay)),
-    svgEl('text', { x: 100, y: 138, 'text-anchor': 'middle', fill: '#C3CEE6', 'font-size': 11.5 }, `주 ${ui.minutesText(nowMin)}`),
-    svgEl('line', { x1: 100, y1: 82, x2: 256, y2: 42, stroke: '#C3CEE6', 'stroke-width': 1.4, 'stroke-dasharray': '4 4' }),
-    svgEl('line', { x1: 256, y1: 120, x2: 256, y2: 42, stroke: '#8CB6FF', 'stroke-width': 1.8 }),
-    svgEl('circle', { cx: 256, cy: 42, r: 4.5, fill: '#8CB6FF' }),
-    svgEl('text', { x: 256, y: 28, 'text-anchor': 'middle', fill: '#FFFFFF', 'font-size': 13, 'font-weight': 700 }, ui.wonText(thresholdPay)),
-    svgEl('text', { x: 256, y: 138, 'text-anchor': 'middle', fill: '#C3CEE6', 'font-size': 11.5 }, '주 15시간'),
+    svgEl('line', { x1: 28, y1: 120, x2: 332, y2: 120, stroke: '#6B7280', 'stroke-width': 1.2 }),
+    svgEl('line', { x1: 100, y1: 120, x2: 100, y2: 82, stroke: '#13234A', 'stroke-width': 1.8 }),
+    svgEl('circle', { cx: 100, cy: 82, r: 4.5, fill: '#13234A' }),
+    svgEl('text', { x: 100, y: 68, 'text-anchor': 'middle', fill: '#0B1530', 'font-size': 13, 'font-weight': 700 }, ui.wonText(nowPay)),
+    svgEl('text', { x: 100, y: 138, 'text-anchor': 'middle', fill: '#6B7280', 'font-size': 11.5 }, `주 ${ui.minutesText(nowMin)}`),
+    svgEl('line', { x1: 100, y1: 82, x2: 256, y2: 42, stroke: '#6B7280', 'stroke-width': 1.4, 'stroke-dasharray': '4 4' }),
+    svgEl('line', { x1: 256, y1: 120, x2: 256, y2: 42, stroke: '#13234A', 'stroke-width': 1.8 }),
+    svgEl('circle', { cx: 256, cy: 42, r: 4.5, fill: '#13234A' }),
+    svgEl('text', { x: 256, y: 28, 'text-anchor': 'middle', fill: '#0B1530', 'font-size': 13, 'font-weight': 700 }, ui.wonText(thresholdPay)),
+    svgEl('text', { x: 256, y: 138, 'text-anchor': 'middle', fill: '#6B7280', 'font-size': 11.5 }, '주 15시간'),
   );
   wrap.append(svg);
   return wrap;

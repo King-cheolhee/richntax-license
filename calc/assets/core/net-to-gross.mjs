@@ -13,7 +13,7 @@ import { checkPayMonth, pickByMonth } from './pay-month.mjs';
 
 const commas = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');   // 안내 글의 금액(core 보조 함수는 export 하지 않는다 — payroll.mjs 와 같은 한 줄)
 export const N2G_MAX_EVALUATIONS = 1000;
-export const ABOVE_TARGET_NOTICE = '지원 범위의 가장 작은 세전 월급에서 이미 목표 실수령액을 넘습니다 — 그 세전 월급과 넘는 금액을 보여 드립니다.';
+export const ABOVE_TARGET_NOTICE = '지원 범위의 가장 작은 세전 월급에서 이미 목표 실수령액을 넘습니다. 그 세전 월급과 넘는 금액을 보여 드립니다.';
 const UNREACHABLE = `지원 범위(세전 ${commas(PAYROLL_LIMITS.grossMax)}원 이하)로는 이 실수령액에 닿지 않습니다`;
 const SCAN_WIDTH = 64;   // maxNetInRange: 이 폭 이하 구간은 1원씩 다 본다
 
@@ -35,7 +35,7 @@ function prepare(input) {
   const gMin = Math.max(add(nt.taxFree, bounds.min), nt.total);
   const gMax = PAYROLL_LIMITS.grossMax;
   if (gMin > gMax) {
-    return { ok: false, reason: `비과세 수당 합계가 지원 범위(세전 ${commas(gMax)}원 이하)에 비해 커서 계산하지 않습니다 — 세전 월급에는 비과세 수당과 과세급여(최소 ${commas(bounds.min)}원)가 함께 들어갑니다`, field: 'nonTax' };
+    return { ok: false, reason: `비과세 수당 합계가 지원 범위(세전 ${commas(gMax)}원 이하)에 비해 커서 계산하지 않습니다. 세전 월급에는 비과세 수당과 과세급여(최소 ${commas(bounds.min)}원)가 함께 들어갑니다`, field: 'nonTax' };
   }
   const F = (gross) => rawTakeHome({ ...base, gross });
   return { ok: true, gMin, gMax, F, nonTax: nt };
@@ -68,7 +68,7 @@ export function grossForNet(input) {
     }
     G = add(G, sub(target, r.net));
   }
-  return { ok: false, reason: `계산 횟수(${N2G_MAX_EVALUATIONS}회)를 넘었습니다 — 계산기 결함이니 알려 주세요`, field: 'targetNet' };
+  return { ok: false, reason: `계산 횟수(${N2G_MAX_EVALUATIONS}회)를 넘었습니다. 계산기 결함이니 알려 주세요`, field: 'targetNet' };
 }
 
 /**

@@ -9,8 +9,8 @@ import { daysInMonth, dayNumber, parseIsoDate, daysInclusive, isoDate, monthPeri
 import { checkAmount, checkDate, checkWeeklyMinutes } from './limits.mjs';
 
 export const SEVERANCE_DISCLAIMER = '참고용 계산입니다. 실제 퇴직금은 근로계약·취업규칙·임금 지급 내역에 따라 달라질 수 있습니다.';
-export const SCOPE_MESSAGE = '이 경우는 평균임금 계산 방식이 달라 이 계산기로 정확히 계산할 수 없습니다. 최근 3개월 안에 평균임금 산정에서 빼는 기간(근로기준법 시행령 제2조 제1항)이 있으면 그 기간과 그 기간의 임금을 빼고 계산해야 합니다 — 담당 노무사·세무사에게 문의해 주세요.';
-export const LEGACY_NOTE = '종전 법리 기간 — 재직 조건이 붙은 정기상여금 등은 통상임금에 넣지 않던 때입니다(새 법리는 대법원 2024.12.19. 선고 2020다247190 판결 이후 산정부터). 계산은 넣으신 월 통상임금 그대로 했습니다.';
+export const SCOPE_MESSAGE = '이 경우는 평균임금 계산 방식이 달라 이 계산기로 정확히 계산할 수 없습니다. 최근 3개월 안에 평균임금 산정에서 빼는 기간(근로기준법 시행령 제2조 제1항)이 있으면 그 기간과 그 기간의 임금을 빼고 계산해야 합니다.';
+export const LEGACY_NOTE = '종전 법리 기간: 재직 조건이 붙은 정기상여금 등은 통상임금에 넣지 않던 때입니다(새 법리는 대법원 2024.12.19. 선고 2020다247190 판결 이후 산정부터). 계산은 넣으신 월 통상임금 그대로 했습니다.';
 
 const bad = (field, reason) => ({ ok: false, field, reason });
 const centi = (n) => frac(n, 100);
@@ -78,7 +78,7 @@ export function severancePeriod({ hireDate, lastWorkDate, weeklyMinutes, midSett
   }
   const oneYearEnd = monthPeriodEnd(hire.y, hire.m, hire.d, RULE.eligibleMonths);
   const reasons = [];
-  if (last.day < oneYearEnd) reasons.push(`계속근로기간이 1년 미만입니다 — 입사일부터 1년이 끝나는 날(${isoDate(oneYearEnd)})까지 근무해야 퇴직금 지급 대상입니다(민법 기간 계산).`);
+  if (last.day < oneYearEnd) reasons.push(`계속근로기간이 1년 미만입니다. 입사일부터 1년이 끝나는 날(${isoDate(oneYearEnd)})까지 근무해야 퇴직금 지급 대상입니다(민법 기간 계산).`);
   if (weeklyMinutes < RULE.eligibleWeeklyMinutes) reasons.push('4주 평균 주 소정근로시간이 15시간 미만이면 퇴직금 지급 대상이 아닙니다(근로자퇴직급여 보장법 제4조 제1항).');
   const ws = windowStartDay(last.day);
   return {
@@ -149,7 +149,7 @@ export function calcSeverance(input) {
   const messages = [];
   const st = parseIsoDate(period.serviceStart);
   if (period.afterSettlement && last(input) < monthPeriodEnd(st.y, st.m, st.d, RULE.eligibleMonths)) {
-    messages.push('중간정산 뒤 1년이 안 됐지만 입사일부터 1년 이상 일해 정산 뒤 기간에 대한 퇴직금을 계산했습니다(근로자퇴직급여 보장법 제8조 제2항 — 중간정산은 근로관계의 끝이 아닙니다).');
+    messages.push('중간정산 뒤 1년이 안 됐지만 입사일부터 1년 이상 일해 정산 뒤 기간에 대한 퇴직금을 계산했습니다. 중간정산은 근로관계의 끝이 아닙니다(근로자퇴직급여 보장법 제8조 제2항).');
   }
   if (useOrdinary) messages.push('1일 평균임금이 1일 통상임금보다 적어 1일 통상임금을 평균임금으로 썼습니다(근로기준법 제2조 제2항).');
   if (legacyNote) messages.push(LEGACY_NOTE);

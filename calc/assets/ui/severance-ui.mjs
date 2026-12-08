@@ -8,6 +8,7 @@ import { parseWeeklyTime } from '../core/limits.mjs';
 import * as ui from './common-ui.mjs';
 import { centiWonText, segmentLabel, dotDate, monthsText, takeHomeRow, severanceSteps, settledServiceText } from './severance-view.mjs';
 import { REQUIRED_AMOUNT_MESSAGE, requiredAmountIds, blankIds, needsDailyHours } from './severance-form.mjs';
+import './date-field.mjs';   // 날짜 칸 5개([data-date-field]) — 자동 하이픈·달력 단추(D36④). 이 화면의 이벤트보다 먼저 묶인다
 
 const $ = (id) => document.getElementById(id);
 const AS_OF = $('calc-main')?.dataset.asOf ?? '';
@@ -188,8 +189,7 @@ function setupHelp() {
 function init() {
   if (!$('severance')) return;
   document.querySelectorAll('[data-amount]').forEach(ui.bindAmountInput);
-  $('sev-last').addEventListener('change', renderWindow);
-  $('sev-last').addEventListener('input', renderWindow);
+  $('sev-last').addEventListener('input', renderWindow);   // 달력으로 고르거나 칸을 떠나며 0을 채워도 date-field 가 input 을 다시 보낸다
   setupReveal('sev-mid-on', 'sev-mid-fields');
   setupReveal('sev-receipt', 'sev-receipt-fields', 'sev-receipt-off');
   setupHelp();

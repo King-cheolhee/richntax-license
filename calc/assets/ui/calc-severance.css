@@ -1,21 +1,5 @@
-/* [층 ui] 퇴직금 화면 전용 CSS — 날짜 칸 · 첫 질문(예/아니요) · 3개월 구간 칸 · 펼치는 칸 · 결과 카드 세금 묶음.
+/* [층 ui] 퇴직금 화면 전용 CSS — 첫 질문(예/아니요) · 3개월 구간 칸 · 펼치는 칸 · 결과 카드 세금 묶음(날짜 칸은 D36④부터 calc-date-field.css).
    공용 색·간격은 calc-base.css 의 변수만 쓴다(calc-components.css 는 600줄 천장이라 새 파일 — S1b 보고 열린 물음 6). */
-
-input[type="date"] {
-  width: 100%;
-  min-width: 0;
-  height: 48px;
-  padding: 0 14px;
-  background: var(--bg);
-  border: 1px solid var(--input-border);
-  border-radius: var(--radius-input);
-  font-family: inherit;
-  font-size: 16px;
-  font-weight: 500;
-  color: var(--navy-heading);
-  font-variant-numeric: tabular-nums;
-  transition: border-color var(--transition), box-shadow var(--transition);
-}
 
 /* 첫 질문 — 제외기간 */
 .radio-set {
@@ -35,36 +19,27 @@ input[type="date"] {
 .radio-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 12px;
+  gap: 8px 24px;
+  margin-top: 8px;
 }
 
+/* 예/아니요 — 알약 없이 기본 라디오 + 글자, 줄 전체(라벨)가 44px 누르는 곳(D36⑦) */
 .radio-pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   min-height: 44px;
-  padding: 8px 16px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-  background: var(--surface);
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 400;
   color: var(--body);
   cursor: pointer;
 }
 
 .radio-pill input {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   margin: 0;
-  accent-color: var(--blue);
-}
-
-.radio-pill:has(input:checked) {
-  border-color: var(--blue);
-  background: var(--tint);
-  color: var(--blue-text);
+  accent-color: var(--navy);
 }
 
 /* 3개월 구간 칸 */
@@ -97,29 +72,21 @@ input[type="date"] {
   margin-top: 16px;
 }
 
-/* 펼치는 칸(중간정산 · 영수증) */
+/* 펼치는 칸(중간정산 · 영수증) — 회색 상자 대신 왼쪽 가는 선(상자 안 상자 없음, D36①) */
 .reveal-fields {
   margin-top: 12px;
-  padding: 14px;
-  border-radius: var(--radius-input);
-  background: var(--surface);
-  border: 1px solid var(--border);
+  padding-left: 14px;
+  border-left: 2px solid var(--border);
 }
 
-.reveal-fields .reveal-fields {
-  background: var(--bg);
-}
-
-/* 결과 카드 — 세금과 실수령액 묶음 */
+/* 결과 명세서 — 세금과 실수령액 묶음(작은 제목 + 표 줄) */
 .card-subblock {
-  margin-top: 18px;
-  padding-top: 16px;
-  border-top: 1px solid var(--card-border);
+  margin-top: 16px;
 }
 
 .card-subblock-title {
   margin: 0 0 8px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
-  color: var(--card-eyebrow);
+  color: var(--navy-heading);
 }

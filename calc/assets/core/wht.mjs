@@ -59,7 +59,7 @@ export function withholdingTax(input) {
   if (!f.ok) return { ...f, field: 'family' };
   const ch = childDeduction(children);
   if (!ch.ok) return ch;
-  if (ch.children > f.value - 1) return { ok: false, reason: '8~20세 자녀는 공제대상 가족 수(본인 포함)에 들어 있어야 합니다 — 가족 수를 늘려 주세요', field: 'children' };
+  if (ch.children > f.value - 1) return { ok: false, reason: '8~20세 자녀는 공제대상 가족 수(본인 포함)에 들어 있어야 합니다. 가족 수를 늘려 주세요', field: 'children' };
   if (!P.ratePercents.includes(ratePercent)) return { ok: false, reason: '원천징수 비율은 80%·100%·120% 가운데 고릅니다', field: 'ratePercent' };
   const t = checkAmount(taxablePay, '과세급여');
   if (!t.ok) return { ...t, field: 'taxablePay' };

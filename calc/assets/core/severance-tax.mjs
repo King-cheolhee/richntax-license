@@ -10,7 +10,7 @@ import { checkAmount, checkDate, checkInt } from './limits.mjs';
 
 export const RANGE_MESSAGE = '이 퇴직일은 세액 계산을 지원하지 않습니다';
 export const TAX_ASSUMPTION = '퇴직금 전액을 과세 퇴직급여로 보고 계산한 예상 세액입니다(비과세 퇴직급여·IRP 이체 과세이연·임원 퇴직소득 한도는 반영하지 않음).';
-export const SMALL_TAX_MESSAGE = '원천징수할 퇴직소득세가 1,000원 미만이라 떼지 않습니다(소득세법 제86조) — 지방소득세도 떼지 않습니다.';
+export const SMALL_TAX_MESSAGE = '원천징수할 퇴직소득세가 1,000원 미만이라 떼지 않습니다(소득세법 제86조). 지방소득세도 떼지 않습니다.';
 const PAY_MAX = 1000000000000;   // 1조 원 — 이 아래에서는 단계 곱셈이 안전 정수 안이다
 /** 세율 표 전체 적용 퇴직일(첫 줄 시작 ~ 끝 줄 끝 — 줄 사이 빈 날 없음은 짝 시험이 본다). 페이지 «적용 자료»·계산 기준·결과 카드가 같이 쓴다. */
 export const TAX_RANGE = Object.freeze({ from: TABLES[0].effectiveFrom, to: TABLES[TABLES.length - 1].effectiveTo });

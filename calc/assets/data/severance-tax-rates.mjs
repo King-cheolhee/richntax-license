@@ -51,7 +51,7 @@ export const RETIREMENT_TAX_TABLES = Object.freeze([
     taxRates: TABLE_2023.taxRates,
     localTaxRate: TABLE_2023.localTaxRate,
     taxUnit: 10,
-    notice: '2026년 12월 국회 통과 소득세법 개정안 공포 전 기준 — 퇴직소득 공제·세율은 현행과 같다고 확인(2026-12-08)',
+    notice: '2026년 12월 국회 통과 소득세법 개정안 공포 전 기준입니다. 퇴직소득 공제·세율은 현행과 같다고 확인했습니다(2026-12-08)',
     source: '소득세법 §48①·§55①②(2027-01-01 기준 조회본 = 현행 · 2026-12-02 국회 통과 개정안 공포 전) · 시행령 §105①(2027-01-01 시행예정본 동일) · 지방세법 §103의13①·§92④ · 국고금 관리법 §47 · 조사 tmp/calc-research/S2_2027_퇴직소득세_확인.md · 결정 D32③',
     checkedAt: '2026-12-08',
   }),

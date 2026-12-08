@@ -1,21 +1,10 @@
 /* [층 ui] 세후 월급 화면 전용 CSS — 방향 단추 줄 · «고급» 펼치는 칸 · 결과 카드 공제 내역 묶음.
    공용 색·간격은 calc-base.css 의 변수만 쓴다(calc-components.css 는 600줄 천장 · calc-severance.css 는 퇴직금 페이지에만 실린다 — 같은 모양을 여기 둔다). */
 
-/* 계산 방향 단추 — 좁은 화면(360px)에서도 한 줄에 같은 폭 두 칸, 글자만 칸 안에서 단어 단위로 접는다(S3c).
-   inline-grid 1fr 1fr = 넓은 화면에선 긴 쪽 글자 폭으로 두 칸이 같고, 좁으면 줄 폭을 반씩 나눈다. 다른 .segmented(최저임금 월/연)는 공용 모양 그대로. */
+/* 계산 방향 단추 — 공용 .segmented(붙은 같은 폭 두 칸)에 .seg-stack(480px 미만 위아래 쌓기)을 단다(D36① 시안 v3 · S3c 한 줄 두 칸을 대신함).
+   여기서는 아래 여백만 정한다. */
 .segmented.th-direction {
-  display: inline-grid;
-  grid-template-columns: 1fr 1fr;
-  max-width: 100%;
-  margin-bottom: 16px;
-}
-
-.th-direction .seg-btn {
-  min-height: 44px;
-  padding: 6px 12px;
-  line-height: 1.3;
-  text-align: center;
-  word-break: keep-all;
+  margin-bottom: 24px;
 }
 
 /* 원천징수 비율 — 기본 라디오(같은 name · 방향키·초점은 브라우저 몫)를 칩 모양 안에 숨긴다. 색은 .chip·.chip.is-active 그대로. */
@@ -39,25 +28,21 @@
   outline-offset: 2px;
 }
 
-/* 펼치는 칸(«고급» 생산직) */
+/* 펼치는 칸(«고급» 생산직) — 회색 상자 대신 왼쪽 가는 선(D36①) */
 .reveal-fields {
   margin-top: 12px;
-  padding: 14px;
-  border-radius: var(--radius-input);
-  background: var(--surface);
-  border: 1px solid var(--border);
+  padding-left: 14px;
+  border-left: 2px solid var(--border);
 }
 
-/* 결과 카드 — 공제 내역 · 비과세 묶음 */
+/* 결과 명세서 — 공제 내역 · 비과세 묶음(작은 제목 + 표 줄) */
 .card-subblock {
-  margin-top: 18px;
-  padding-top: 16px;
-  border-top: 1px solid var(--card-border);
+  margin-top: 16px;
 }
 
 .card-subblock-title {
   margin: 0 0 8px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
-  color: var(--card-eyebrow);
+  color: var(--navy-heading);
 }

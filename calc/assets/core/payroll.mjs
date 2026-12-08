@@ -13,7 +13,7 @@ import { checkPayMonth, pickByMonth } from './pay-month.mjs';
 export const PAY_ASSUMPTION = '이 계산은 이번 달 과세급여(세전 − 비과세)가 국민연금 기준소득월액·건강보험 보수월액·고용보험 보수와 같다고 가정한 추정입니다. 4대보험 모두 가입한 정상 월(입사 첫 달 아님) 기준입니다.';
 export const PAY_DISCLAIMER = '참고용 계산입니다. 실제 공제액은 회사의 보험료 신고 금액·연말정산·개인 사정에 따라 달라질 수 있습니다.';
 // splitNonTax 가 taxFree === null(그해 비과세 한도를 확인한 자료 없음)을 돌려주면 계산하지 않는다(S3 리뷰 C2 — 비과세 0원으로 계산하거나 예외로 멈추지 않게).
-export const NO_NONTAX_DATA = '비과세 자료 없음 — 이 연도의 비과세 한도를 확인한 자료가 없어 계산하지 않습니다';
+export const NO_NONTAX_DATA = '비과세 자료 없음: 이 연도의 비과세 한도를 확인한 자료가 없어 계산하지 않습니다';
 
 const commas = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 const clamp = (n, lo, hi) => Math.min(Math.max(n, lo), hi);
@@ -89,12 +89,12 @@ export function takeHome(input) {
   const out = (reason, field = 'gross') => ({ ok: false, outOfRange: true, reason, field });
   if (g.value <= 0) return out('세전 월급을 넣어 주세요(0원보다 커야 합니다)');
   if (g.value > PAYROLL_LIMITS.grossMax) return out(`세전 월급 ${commas(PAYROLL_LIMITS.grossMax)}원 이하만 계산합니다`);
-  if (nt.total > g.value) return out('비과세 수당 합계가 세전 월급보다 큽니다 — 세전 월급에는 비과세 수당도 들어갑니다');
+  if (nt.total > g.value) return out('비과세 수당 합계가 세전 월급보다 큽니다. 세전 월급에는 비과세 수당도 들어갑니다');
   if (nt.taxFree >= g.value) return out('비과세 금액이 세전 월급 이상이라 계산하지 않습니다');
   const r = rawTakeHome({ payMonth, family, children, ratePercent, gross: g.value, taxFree: nt.taxFree });
   if (!r.ok) return r;
   if (r.taxablePay < r.minTaxable) {
-    return out(`과세급여(세전 − 비과세) ${commas(r.minTaxable)}원 미만은 계산하지 않습니다(국민연금 기준소득월액 하한 — 보험료 하한 때문에 공제가 급여에 비해 너무 커집니다)`);
+    return out(`과세급여(세전 − 비과세) ${commas(r.minTaxable)}원(국민연금 기준소득월액 하한) 미만은 계산하지 않습니다. 보험료 하한 때문에 공제가 급여에 비해 너무 커집니다`);
   }
   return { ...r, nonTax: nt.items, warnings: nt.warnings, assumption: PAY_ASSUMPTION };
 }

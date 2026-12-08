@@ -18,7 +18,7 @@ export function staleRateNotice(payMonth, today) {
   const [y, m] = String(payMonth).split('-').map(Number);
   if (!y || !m || !Number.isInteger(today?.year) || !Number.isInteger(today?.month)) return null;
   if (today.year * 12 + today.month <= y * 12 + m) return null;
-  return `이 계산기는 ${monthText(payMonth)} 지급분 요율 기준입니다 — 최신 요율 반영 전이라 지금 받는 월급의 공제액과 다를 수 있습니다.`;
+  return `이 계산기는 ${monthText(payMonth)} 지급분 요율 기준입니다. 최신 요율 반영 전이라 지금 받는 월급의 공제액과 다를 수 있습니다.`;
 }
 
 /**
@@ -89,7 +89,7 @@ export function takeHomeSteps(b, family) {
 
 /** 역산 결과 첫 줄(계산 과정 맨 위). r = core grossForNet 성공 결과. */
 export function searchStepText(r) {
-  return `실수령액이 목표 이상이 되는 가장 작은 세전 월급(1원 단위)을 찾았습니다 — 세전 ${wonText(r.gross)}의 실수령액 ${wonText(r.net)}(계산 ${commas(r.evaluations)}회)`;
+  return `실수령액이 목표 이상이 되는 가장 작은 세전 월급(1원 단위)을 찾았습니다. 세전 ${wonText(r.gross)}의 실수령액 ${wonText(r.net)}(계산 ${commas(r.evaluations)}회)`;
 }
 
 /** 달성 불가 안내 — m = core maxNetInRange 결과(ok 아니면 최대값 없이). */

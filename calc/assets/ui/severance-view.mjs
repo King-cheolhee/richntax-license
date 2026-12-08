@@ -33,7 +33,7 @@ export function monthsText(n) {
 /** 예상 실수령액 = 이번에 받는 퇴직금 − 징수 소득세 − 징수 지방소득세(소액 부징수면 0 · 세액을 계산하지 못했으면 null). */
 export const takeHome = (pay, tax) => (tax?.ok && tax.supported ? pay - tax.withheldIncomeTax - tax.withheldLocalTax : null);
 
-export const NEGATIVE_TAKE_HOME = '정산 세액이 이번 퇴직금보다 많습니다 — 기납부 소득세(종전 영수증의 결정세액)를 확인해 주세요';
+export const NEGATIVE_TAKE_HOME = '정산 세액이 이번 퇴직금보다 많습니다. 기납부 소득세(종전 영수증의 결정세액)를 확인해 주세요';
 
 /** 결과 카드의 «예상 실수령액» 글(D32④): 0 이상이면 금액 · 0 미만(합산 정산 세액 > 이번 퇴직금 — 기납부 소득세를 빠뜨린 입력)이면 금액 대신 안내. 세액 숫자는 따로 그대로 보인다. */
 export function takeHomeText(pay, tax) {

@@ -1,0 +1,28 @@
+/* [층 ui] 글꼴(D36⑤) — 나눔스퀘어, 네이버 공식 웹폰트 woff 를 직접 가리킨다(hangeul.pstatic.net · CORS * · 캐시 30일).
+   쓰는 굵기만: 400(본문) · 700(제목·단추·라벨) · 800(큰 제목·결과 금액). 세 파일 합계 약 760KB(758,388바이트, 2026-12-08 확인).
+   한 family 이름에 굵기를 나눠 달아 font-weight 로 고른다(가짜 굵게 없음). 공식 CSS 통째 링크(eot·ttf 포함)는 쓰지 않는다.
+   swap = 글꼴을 받기 전에는 대체 글꼴(calc-base.css --font 의 Apple SD 고딕·맑은 고딕 …)로 먼저 보여 준다. */
+
+@font-face {
+  font-family: "NanumSquare";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquare/NanumSquareR.woff") format("woff");
+}
+
+@font-face {
+  font-family: "NanumSquare";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquare/NanumSquareB.woff") format("woff");
+}
+
+@font-face {
+  font-family: "NanumSquare";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquare/NanumSquareEB.woff") format("woff");
+}

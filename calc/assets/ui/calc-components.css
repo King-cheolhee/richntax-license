@@ -1,44 +1,44 @@
-/* [층 ui] 계산기 부품 CSS — 시안 v2(D26)에서 나눔: 입력 칸 · 단추 · 칩·분할 단추 · 결과 카드(남색) · 펼침 · 상태 표시 · 도움말 · 칸 아래 안내.
-   넘침 방지(v1 §9): 긴 숫자·문구가 줄바꿈되게 min-width:0 · flex-wrap · overflow-wrap 을 둔다. 퇴직금·세후 부품(스위치·증감 단추)은 S2·S3에서 더한다. */
+/* [층 ui] 계산기 부품 CSS — 입력 칸 · 단추 · 붙은 선택 단추 · 결과 명세서 · 펼침 · 상태 표시 · 도움말 · 칸 아래 안내. 시안 v2(D26)에서 나눈 것을 시안 v3(D36)로 바꿈.
+   넘침 방지(v1 §9): 긴 숫자·문구가 줄바꿈되게 min-width:0 · flex-wrap · overflow-wrap 을 둔다. 퇴직금·세후 부품(스위치·증감 단추)은 S2·S3에서 더한다.
+   v3: 상자 안 상자 없음(입력 묶음은 틀 없이 선으로만 나눔) · 그림자·알약 없음 · 누르는 곳 44px 이상 · 결과 = 흰 명세서(위 남색 선 · 줄마다 가는 선). */
 
-/* 입력 묶음 */
+/* 입력 묶음 — 틀 없이 바탕 그대로, 묶음 사이만 가는 선 */
 .form-card {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  padding: 20px;
-  box-shadow: var(--shadow);
+  margin: 0;
+  padding: 0;
 }
 
 .field-group + .field-group {
-  margin-top: 28px;
-  padding-top: 24px;
+  margin-top: 32px;
+  padding-top: 28px;
   border-top: 1px solid var(--border);
 }
 
 .group-head {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 14px;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  margin-bottom: 10px;
 }
 
 .group-head h3 {
   margin: 0;
   display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  align-items: baseline;
+  gap: 4px;
 }
 
 .grid-2 {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
+  gap: 20px;
 }
 
 @media (min-width: 640px) {
   .grid-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 16px;
   }
 }
 
@@ -49,14 +49,14 @@
 }
 
 .field-spaced {
-  margin-top: 16px;
+  margin-top: 20px;
 }
 
 .label-row {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 4px;
   margin-bottom: 6px;
 }
 
@@ -66,20 +66,15 @@
 
 label,
 .label-text {
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 700;
   color: var(--navy-heading);
 }
 
-.opt-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 8px;
-  border-radius: var(--radius-pill);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  font-size: 11px;
-  font-weight: 600;
+/* «(선택)» — 꾸밈 배지 대신 회색 글자 */
+.opt-mark {
+  font-size: 14px;
+  font-weight: 400;
   color: var(--muted);
 }
 
@@ -94,16 +89,16 @@ select {
   width: 100%;
   min-width: 0;
   height: 48px;
-  padding: 0 14px;
+  padding: 0 12px;
   background: var(--bg);
   border: 1px solid var(--input-border);
   border-radius: var(--radius-input);
   font-family: inherit;
   font-size: 16px;
-  font-weight: 500;
-  color: var(--navy-heading);
+  font-weight: 400;
+  color: var(--body);
   font-variant-numeric: tabular-nums;
-  transition: border-color var(--transition), box-shadow var(--transition);
+  transition: border-color var(--transition);
   appearance: none;
 }
 
@@ -112,15 +107,14 @@ input[aria-invalid="true"] {
 }
 
 .has-unit input {
-  padding-right: 46px;
+  padding-right: 52px;
   text-align: right;
 }
 
 .unit-suffix {
   position: absolute;
-  right: 14px;
-  font-size: 14px;
-  font-weight: 500;
+  right: 12px;
+  font-size: 15px;
   color: var(--muted);
   pointer-events: none;
 }
@@ -136,15 +130,20 @@ button:focus-visible {
   position: relative;
 }
 
+.select-wrap select {
+  padding-right: 40px;
+  cursor: pointer;
+}
+
 .select-wrap::after {
   content: "";
   position: absolute;
-  right: 14px;
+  right: 16px;
   top: 50%;
   width: 8px;
   height: 8px;
-  border-right: 1.8px solid var(--muted);
-  border-bottom: 1.8px solid var(--muted);
+  border-right: 1.75px solid var(--body);
+  border-bottom: 1.75px solid var(--body);
   transform: translateY(-65%) rotate(45deg);
   pointer-events: none;
 }
@@ -152,34 +151,33 @@ button:focus-visible {
 .helper {
   margin: 6px 0 0;
   font-size: 13px;
-  line-height: 1.45;
+  line-height: 1.55;
   color: var(--muted);
 }
 
 .ratio-note {
-  margin-top: 14px;
-  padding: 10px 12px;
-  border-radius: var(--radius-input);
-  background: var(--tint);
-  color: var(--blue-text);
+  margin-top: 12px;
+  padding-left: 12px;
+  border-left: 1px solid var(--border);
 }
 
 .field-error {
   margin: 6px 0 0;
   font-size: 13px;
-  line-height: 1.45;
-  font-weight: 600;
+  line-height: 1.5;
+  font-weight: 700;
   color: var(--red-text);
 }
 
-/* 체크 칸 */
+/* 체크 칸 — 줄 전체(라벨)가 누르는 곳, 높이 44px 이상 */
 .check-row {
   display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  margin-top: 10px;
-  font-size: 13px;
-  font-weight: 500;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 400;
   line-height: 1.45;
   color: var(--body);
   cursor: pointer;
@@ -187,10 +185,11 @@ button:focus-visible {
 
 .check-row input {
   flex-shrink: 0;
-  width: 18px;
-  height: 18px;
-  margin: 1px 0 0;
-  accent-color: var(--blue);
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--navy);
+  cursor: pointer;
 }
 
 .check-set {
@@ -202,40 +201,41 @@ button:focus-visible {
 
 .check-set legend {
   padding: 0;
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 400;
   color: var(--muted);
 }
 
-/* 도움말(?) */
+/* 도움말 — 둥근 «?» 대신 «설명 보기» 글자 단추(밑줄 · 44px) */
 .help-btn {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  border: 1px solid var(--input-border);
-  background: var(--surface);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-input);
+  background: transparent;
   color: var(--blue-text);
   font-family: inherit;
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
   cursor: pointer;
   flex-shrink: 0;
 }
 
 .help-btn[aria-expanded="true"] {
-  background: var(--blue);
-  border-color: var(--blue);
-  color: #FFFFFF;
+  color: var(--navy-heading);
 }
 
 .help-panel {
-  margin: 0 0 16px;
-  padding: 14px 16px;
-  border-radius: var(--radius-input);
-  background: var(--surface);
-  border: 1px solid var(--border);
+  margin: 0 0 20px;
+  padding-left: 12px;
+  border-left: 1px solid var(--border);
   font-size: 14px;
   line-height: 1.6;
+  color: var(--muted);
 }
 
 .help-panel p {
@@ -251,109 +251,114 @@ button:focus-visible {
 .btn-primary {
   width: 100%;
   height: 56px;
-  margin-top: 24px;
+  margin-top: 28px;
   border: none;
   border-radius: var(--radius-input);
   background: var(--blue);
   color: #FFFFFF;
   font-family: inherit;
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 700;
   cursor: pointer;
-  transition: background-color var(--transition), transform var(--transition);
+  transition: background-color var(--transition);
 }
 
 .btn-primary:hover {
   background: var(--blue-hover);
 }
 
-.btn-primary:active {
-  transform: translateY(1px);
-}
-
-/* 칩·분할 단추 */
-.chip-row {
+/* 선택 단추 — 칸이 붙은 한 줄(같은 폭) · 고른 칸만 남색 바탕. .chip-row(방식·단위·비율)와 .segmented(월/연·방향) 같은 모양 */
+.chip-row,
+.segmented {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 18px;
+  width: 100%;
+  margin-bottom: 20px;
 }
 
 .chip-row-tight {
   margin-bottom: 0;
 }
 
-.chip {
+.chip,
+.seg-btn {
+  flex: 1 1 0;
+  min-width: 0;
   min-height: 44px;
-  padding: 8px 16px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border);
-  background: var(--surface);
+  margin: 0 0 0 -1px;
+  padding: 8px 12px;
+  border: 1px solid var(--input-border);
+  border-radius: 0;
+  background: var(--bg);
   color: var(--body);
   font-family: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
-}
-
-.chip:hover {
-  background: var(--tint);
-  border-color: var(--blue);
-  color: var(--blue-text);
-}
-
-.chip.is-active {
-  background: var(--blue);
-  border-color: var(--blue);
-  color: #FFFFFF;
-}
-
-.segmented {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  padding: 4px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-}
-
-.seg-btn {
-  min-height: 40px;
-  padding: 6px 14px;
-  border: none;
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--muted);
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
   cursor: pointer;
   transition: background-color var(--transition), color var(--transition);
 }
 
-.seg-btn.is-active {
-  background: var(--blue);
-  color: #FFFFFF;
+.chip:first-child,
+.seg-btn:first-child {
+  margin-left: 0;
+  border-radius: var(--radius-input) 0 0 var(--radius-input);
 }
 
-.unit-switch-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 18px;
-  padding: 10px 14px;
+.chip:last-child,
+.seg-btn:last-child {
+  border-radius: 0 var(--radius-input) var(--radius-input) 0;
+}
+
+.chip:hover,
+.seg-btn:hover {
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-input);
+}
+
+.chip.is-active,
+.seg-btn.is-active {
+  position: relative; z-index: 1;   /* 부모가 flex 가 아니어도 z-index 가 듣게(position) · 초점 칸은 아래 2 */
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #FFFFFF;
+}
+:is(.chip:focus-visible, .seg-btn:focus-visible, .chip:has(:focus-visible)) { position: relative; z-index: 2; }   /* 초점 윤곽이 맞붙은 옆 칸(고른 칸 포함)에 가리지 않게(D2b) */
+
+/* 좁은 화면(480px 미만)에서 긴 이름 단추(최저임금 방식 · 세후 방향)는 위아래로 쌓는다 */
+@media (max-width: 479px) {
+  .seg-stack {
+    flex-direction: column;
+  }
+  .seg-stack > .chip,
+  .seg-stack > .seg-btn {
+    flex: 0 0 auto;
+    width: 100%;
+    margin: -1px 0 0;
+    border-radius: 0;
+  }
+  .seg-stack > :first-child {
+    margin-top: 0;
+    border-radius: var(--radius-input) var(--radius-input) 0 0;
+  }
+  .seg-stack > :last-child {
+    border-radius: 0 0 var(--radius-input) var(--radius-input);
+  }
+}
+
+/* 최저임금 «금액 입력 기준» — 이름 한 줄 + 붙은 단추(월 기준 · 연 기준) */
+.unit-switch-bar {
+  margin-bottom: 20px;
+}
+
+.unit-switch-bar .segmented {
+  margin-bottom: 0;
 }
 
 .unit-switch-title {
-  font-size: 14px;
-  font-weight: 600;
+  display: block;
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 700;
   color: var(--navy-heading);
 }
 
@@ -363,22 +368,17 @@ button:focus-visible {
 
 .submode-panel.is-visible {
   display: block;
-  animation: fadeIn 180ms ease;
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* 결과 카드(남색) */
+/* 결과 명세서 — 흰 바탕 · 위 남색 선 · 큰 금액만 크게 */
 .result-card {
-  margin-top: 24px;
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
+  margin-top: 28px;
+  background: var(--bg);
+  border: 1px solid var(--input-border);
+  border-top: 2px solid var(--navy);
   border-radius: var(--radius-card);
-  padding: 24px;
-  color: #FFFFFF;
+  padding: 20px;
+  color: var(--body);
   overflow-wrap: anywhere;
 }
 
@@ -386,96 +386,93 @@ button:focus-visible {
   display: none;
 }
 
-@media (max-width: 639px) {
+@media (min-width: 640px) {
   .result-card {
-    padding: 20px;
+    padding: 24px;
   }
 }
 
 .card-eyebrow {
-  margin: 0 0 6px;
-  font-size: 13px;
+  margin: 0;
+  font-size: 15px;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--card-eyebrow);
+  color: var(--navy-heading);
 }
 
 .result-main {
-  margin: 0 0 18px;
+  margin: 6px 0 16px;
   font-size: 32px;
-  line-height: 1.2;
+  line-height: 1.25;
   font-weight: 800;
-  color: #FFFFFF;
+  color: var(--navy-heading);
   font-variant-numeric: tabular-nums;
 }
 
 @media (max-width: 399px) {
   .result-main {
-    font-size: 26px;
+    font-size: 28px;
   }
 }
 
+/* 키·값 줄 = 표처럼 왼쪽 항목 · 오른쪽 금액, 줄마다 가는 선 */
 .kv-list {
-  border-top: 1px solid var(--card-border);
+  border-top: 1px solid var(--border);
 }
 
 .kv-row {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 4px 12px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--card-border);
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
   font-size: 15px;
 }
 
 .kv-key {
   min-width: 0;
-  color: var(--card-sub);
+  color: var(--body);
 }
 
 .kv-key-strong {
-  color: #FFFFFF;
   font-weight: 700;
+  color: var(--navy-heading);
 }
 
 .kv-val {
   min-width: 0;
   margin-left: auto;
-  font-weight: 600;
-  color: #FFFFFF;
+  font-weight: 400;
+  color: var(--navy-heading);
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
 .kv-val-strong {
+  font-size: 20px;
   font-weight: 800;
 }
 
+/* «적용» 표시 — 알약 대신 굵은 파란 글자 */
 .badge-applied {
-  display: inline-flex;
-  align-items: center;
-  margin-right: 8px;
-  padding: 2px 8px;
-  border-radius: var(--radius-pill);
-  background: var(--blue);
-  color: #FFFFFF;
-  font-size: 11px;
+  margin-right: 6px;
+  font-size: 13px;
   font-weight: 700;
+  color: var(--blue-text);
 }
 
 .card-note {
   margin: 8px 0 0;
   font-size: 13px;
-  line-height: 1.5;
-  color: var(--card-sub);
+  line-height: 1.55;
+  color: var(--muted);
 }
 
 .card-foot {
-  margin-top: 18px;
+  margin-top: 16px;
   padding-top: 10px;
-  border-top: 1px solid var(--card-border);
+  border-top: 1px solid var(--border);
 }
 
 .card-alerts {
@@ -486,73 +483,60 @@ button:focus-visible {
   margin: 8px 0 0;
   padding: 10px 12px;
   border-radius: var(--radius-input);
-  background: rgba(224, 167, 43, 0.16);
-  border-left: 3px solid var(--notice-border);
+  background: var(--notice-bg);
+  border: 1px solid var(--notice-border);
   font-size: 14px;
-  line-height: 1.5;
-  color: #FFE9B8;
+  line-height: 1.55;
+  color: var(--notice-text);
 }
 
 .card-error {
-  margin: 0;
+  margin: 6px 0 0;
   font-size: 16px;
-  font-weight: 600;
-  color: #FFFFFF;
+  font-weight: 700;
+  color: var(--navy-heading);
 }
 
-/* 상태 표시 */
+/* 상태 표시 — 충족(초록) · 미달(빨강) 큰 글자 + 설명 */
 .status-row {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
   margin-bottom: 16px;
 }
 
 .status-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 12px;
-  border-radius: var(--radius-pill);
-  background: var(--green-bg);
+  font-size: 22px;
+  font-weight: 800;
   color: var(--green-text);
-  font-size: 14px;
-  font-weight: 700;
 }
 
 .status-pill.is-short {
-  background: var(--red-bg);
   color: var(--red-text);
 }
 
 .status-text {
   font-size: 16px;
-  font-weight: 600;
-  color: #FFFFFF;
+  color: var(--body);
 }
 
-/* 펼침(계산 과정) */
+/* 펼침(계산 과정) — 글자 단추 + 가는 선 아래 목록 */
 .expander-btn {
-  width: 100%;
-  min-height: 44px;
-  margin-top: 18px;
-  padding: 10px 14px;
-  border-radius: var(--radius-input);
-  border: 1px solid var(--card-border);
-  background: rgba(255, 255, 255, 0.05);
-  color: #FFFFFF;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 6px;
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-input);
+  background: transparent;
+  color: var(--navy-heading);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
   cursor: pointer;
-  transition: background-color var(--transition);
-}
-
-.expander-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
 }
 
 .expander-mark {
@@ -565,10 +549,9 @@ button:focus-visible {
 
 .expander-panel {
   display: none;
-  margin-top: 14px;
-  padding: 14px 16px;
-  border-radius: var(--radius-input);
-  background: rgba(11, 21, 48, 0.55);
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
 }
 
 .expander-panel.is-open {
@@ -577,10 +560,10 @@ button:focus-visible {
 
 .steps-list {
   margin: 0;
-  padding-left: 18px;
+  padding-left: 20px;
   font-size: 14px;
-  line-height: 1.65;
-  color: var(--card-sub);
+  line-height: 1.7;
+  color: var(--body);
   font-variant-numeric: tabular-nums;
 }
 
