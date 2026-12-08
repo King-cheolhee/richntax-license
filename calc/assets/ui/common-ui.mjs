@@ -151,10 +151,11 @@ export function node(tag, className, text) {
   return el;
 }
 
-export function kvRow(key, val, { strong = false, badge } = {}) {
+/** 키·값 한 줄. note = 값이 금액이 아니라 안내 글일 때 — 금액 칸 모양(굵게·오른쪽 정렬) 대신 안내 줄 모양(card-alert · 왼쪽 정렬 · 보통 굵기, D33③). */
+export function kvRow(key, val, { strong = false, badge, note = false } = {}) {
   const row = node('div', 'kv-row');
   row.append(node('span', strong ? 'kv-key kv-key-strong' : 'kv-key', key));
-  const v = node('span', strong ? 'kv-val kv-val-strong' : 'kv-val', val);
+  const v = node('span', note ? 'card-alert' : strong ? 'kv-val kv-val-strong' : 'kv-val', val);
   if (badge) v.prepend(node('span', 'badge-applied', badge));
   row.append(v);
   return row;

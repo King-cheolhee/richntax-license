@@ -41,6 +41,12 @@ export function takeHomeText(pay, tax) {
   return n !== null && n < 0 ? NEGATIVE_TAKE_HOME : wonText(n);
 }
 
+/** «예상 실수령액» 줄의 글과 모양(D33③): note = 금액 대신 안내 글이라 안내 줄 모양(common-ui kvRow note)으로 그린다 · 아니면 굵은 금액. */
+export function takeHomeRow(pay, tax) {
+  const text = takeHomeText(pay, tax);
+  return { text, note: text === NEGATIVE_TAKE_HOME };
+}
+
 /** 합산 정산 근속 글: '2년 3개월(2021.1.30부터 전체 27개월 − 제외 1 + 가산 1) → 3년 · 종전 13 · 이번 13 · 중복 0개월'(정산 = 전체 − 제외 + 가산). */
 export function settledServiceText(t) {
   const adj = `${t.excludedMonths ? ` − 제외 ${t.excludedMonths}` : ''}${t.addedMonths ? ` + 가산 ${t.addedMonths}` : ''}`;

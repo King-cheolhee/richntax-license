@@ -6,7 +6,7 @@ import { severancePeriod, calcSeverance, SEVERANCE_DISCLAIMER } from '../core/se
 import { retirementTax, TAX_ASSUMPTION, TAX_RANGE as RANGE } from '../core/severance-tax.mjs';
 import { parseWeeklyTime } from '../core/limits.mjs';
 import * as ui from './common-ui.mjs';
-import { centiWonText, segmentLabel, dotDate, monthsText, takeHomeText, severanceSteps, settledServiceText } from './severance-view.mjs';
+import { centiWonText, segmentLabel, dotDate, monthsText, takeHomeRow, severanceSteps, settledServiceText } from './severance-view.mjs';
 import { REQUIRED_AMOUNT_MESSAGE, requiredAmountIds, blankIds, needsDailyHours } from './severance-form.mjs';
 
 const $ = (id) => document.getElementById(id);
@@ -79,7 +79,8 @@ function taxBlock(r, t) {
   if (t.merged) rows.push(ui.kvRow('정산 근속', settledServiceText(t)));
   else rows.push(ui.kvRow('근속연수(세법)', `${t.serviceYears}년 · ${monthsText(t.serviceMonths)}(${dotDate(t.startDate)}부터)`));
   rows.push(ui.kvRow('퇴직소득세', ui.wonText(t.withheldIncomeTax)), ui.kvRow('지방소득세', ui.wonText(t.withheldLocalTax)));
-  rows.push(ui.kvRow('예상 실수령액', takeHomeText(r.severancePay, t), { strong: true }));   // 음수면 숫자 대신 기납부 확인 안내(D32④)
+  const th = takeHomeRow(r.severancePay, t);   // 음수면 숫자 대신 기납부 확인 안내(D32④) — 안내 글 모양(D33③)
+  rows.push(ui.kvRow('예상 실수령액', th.text, { strong: true, note: th.note }));
   box.append(ui.kvList(rows));
   if (t.notice) box.append(ui.node('p', 'card-note', t.notice));   // 그 퇴직일 세율 줄의 안내(예: 2027 줄 «공포 전 기준», D32③)
   return box;
